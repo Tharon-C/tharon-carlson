@@ -23,7 +23,7 @@ const codeStyles = {
   borderRadius: 4,
 }
 
-const NotFoundPage: React.FC<PageProps> = () => {
+const NotFoundPage = (_props: PageProps) => {
   return (
     <main style={pageStyles}>
       <h1 style={headingStyles}>Page not found</h1>

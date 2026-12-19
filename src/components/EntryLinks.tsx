@@ -8,14 +8,18 @@ const NavWrapper = styled.nav`
   justify-content: space-around;
 `
 
-const ArchiveLinks = ({ style }) => {
+type Props = {
+  style?: React.CSSProperties
+}
+
+const EntryLinks = ({ style }: Props) => {
   return (
     <NavWrapper style={style}>
-      <Button large variant="primary" to="/about" >
+      <Button $large to="/about">
         Enter Site
       </Button>
     </NavWrapper>
   )
 }
 
-export default ArchiveLinks
+export default EntryLinks

@@ -6,6 +6,7 @@ import Text from './Text'
 import { Link } from 'gatsby'
 import styled from 'styled-components'
 import { space, layout } from 'styled-system'
+import type { SpaceProps, LayoutProps } from 'styled-system'
 import css from '@styled-system/css'
 
 const Identity = styled(Link)`
@@ -13,15 +14,15 @@ const Identity = styled(Link)`
   align-items: center;
   line-height: 1.2;
   color: black;
-  &:visted {
+  &:visited {
     color: black;
   }
 `
-const Nav = styled.nav`
+const Nav = styled.nav<SpaceProps>`
   width: 100%;
   ${space}
 `;
-const NavLink = styled(Link)`
+const NavLink = styled(Link)<LayoutProps>`
   ${layout}
   display: inline-block;
   padding: 16px;
@@ -31,7 +32,7 @@ const NavLink = styled(Link)`
     background: rgba(0,0,0,.05);
   }
 `;
-const NavLinkList = styled(Flex)`
+const NavLinkList = styled(Flex)<LayoutProps>`
   width: 100%;
   ${layout}
 `;
@@ -42,7 +43,11 @@ const GitHubLink = styled.a(css({
   margin: [2 , 2, 3],
 }))
 
-const Header = ({isLanding = false}) => (
+type Props = {
+  isLanding?: boolean
+}
+
+const Header = ({ isLanding = false }: Props) => (
   <Nav px={[1, 1, 3]} py={[0, 2]}>
     <Flex justifyContent="space-between">
     <Identity to='/'>

@@ -1,7 +1,10 @@
 import styled from 'styled-components'
 import { space, typography, color } from 'styled-system'
+import type { SpaceProps, TypographyProps, ColorProps } from 'styled-system'
 
-const Text = styled.p`
+export type TextProps = SpaceProps & TypographyProps & ColorProps
+
+const Text = styled.p<TextProps>`
   ${typography}
   ${color}
   ${space}

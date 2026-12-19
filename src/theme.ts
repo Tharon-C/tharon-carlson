@@ -1,4 +1,4 @@
-import colorUtil from "color";
+import colorUtil from "color"
 
 const primary = "#ed6141" // Orange
 const secondary = "#b499d1" // Purple
@@ -9,7 +9,7 @@ export const colors = {
     .darken(0.2)
     .hex(),
   primaryLight: colorUtil(primary)
-    .lighten()
+    .lighten(0.2)
     .hex(),
   secondary, //purple
   secondary2: colorUtil(secondary)
@@ -110,6 +110,8 @@ export const base = {
   ...type,
   breakPoints
 }
+
+export type Theme = typeof base
 
 export default base
 
