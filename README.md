@@ -1,6 +1,6 @@
 # Welcome to my Personal Site!
 
-This is my personal website where I write articles about software development and my personal interests. As a front-end developer, I built this site using Gatsby and MDX, which allows me to write content in markdown format while still being able to use React components.
+This is my personal website where I write articles about software development and my personal interests. As a front-end developer, I built this site using Gatsby, MDX and TypeScript, which allows me to write content in markdown format while still being able to use React components.
 
 ## Getting Started
 
@@ -15,7 +15,7 @@ npm install
 Once the dependencies are installed, you can start the development server with the following command:
 
 ```
-npm run development
+npm run develop
 ```
 
 This will start the Gatsby development server and you can view the site at `http://localhost:8000/`.
@@ -25,6 +25,14 @@ To build the site for production, run the following command:
 ```
 npm run build
 ```
+
+## Type checking
+
+```
+npm run typecheck
+```
+
+Page queries are typed from `src/gatsby-types.d.ts`, which Gatsby regenerates while `npm run develop` runs. Give each query a name (`query BlogPost { ... }`) and it gets a `Queries.BlogPostQuery` type. Commit the file when it changes.
 
 ## Contributing
 

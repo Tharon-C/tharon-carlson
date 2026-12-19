@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import Trees from './Trees';
-import Dude from './Dude.js';
+import Dude from './Dude';
 import Clouds from './Clouds';
 
 const StyledClouds = styled(Clouds)({
@@ -10,9 +10,14 @@ const StyledClouds = styled(Clouds)({
   zIndex: -1
 });
 
-export default (props) => {
+type Props = {
+  // Styles for the outer wrapper, which positions the scene on the page.
+  styleWrapper?: React.CSSProperties
+}
+
+const Cabin = ({ styleWrapper }: Props) => {
   return (
-    <div style={{ ...props.styleWrapper,  paddingRight: "10px",  paddingLeft: "10px", paddingTop: '10vh' }}>
+    <div style={{ ...styleWrapper,  paddingRight: "10px",  paddingLeft: "10px", paddingTop: '10vh' }}>
       <StyledClouds />
       <svg id="Layer_1" viewBox="0 0 601.37 488.56" data-name="Layer 1">
         <polygon style={{"fill":"#aee28f"}} points="0 185.54 348.85 185.54 184.72 421.64 0 185.54"/>
@@ -43,3 +48,4 @@ export default (props) => {
   );
 }
 
+export default Cabin

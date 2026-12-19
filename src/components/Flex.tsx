@@ -1,12 +1,17 @@
 import styled from 'styled-components'
 import { flexbox, layout, space } from 'styled-system'
+import type { FlexboxProps, LayoutProps, SpaceProps } from 'styled-system'
 
-const Flex = styled.div`
+export type FlexProps = FlexboxProps & LayoutProps & SpaceProps & {
+  // Centers the box horizontally with auto margins.
+  center?: boolean
+}
+
+const Flex = styled.div<FlexProps>`
   ${({center}) => center && `
     margin-right: auto;
     margin-left: auto;
   `}
-  ${({flex}) => flex && `display: flex;`}
   ${flexbox}
   ${layout}
   ${space}

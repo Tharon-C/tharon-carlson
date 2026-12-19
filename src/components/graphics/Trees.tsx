@@ -1,13 +1,17 @@
 import React, { Component } from 'react';
 import { TimelineMax } from 'gsap/all';
 
-export default class Trees extends Component{
-  constructor(props) {
-    super(props);
-    this.leaves = null;
-    this.line = null;
-    this.BendingTL = null;
-  }
+type Props = {
+  width?: string
+  x?: string
+  y?: string
+}
+
+export default class Trees extends Component<Props> {
+  // The SVG shapes the animation drives.
+  leaves: SVGEllipseElement | null = null
+  line: SVGLineElement | null = null
+  BendingTL: TimelineMax | null = null
 
   componentDidMount() {
     this.BendingTL = new TimelineMax({repeat: -1})
@@ -18,6 +22,9 @@ export default class Trees extends Component{
     .to(this.line, 4, { rotation: 2 }, "wind2")
     .to(this.leaves, 4, { rotation: 1, x: 2 }, "wind2")
     .yoyo(true);
+  }
+  componentWillUnmount() {
+    this.BendingTL?.kill()
   }
   render() {
     return(

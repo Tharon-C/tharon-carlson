@@ -17,7 +17,9 @@
   },
   "dependencies": {
     "@mdx-js/react": "^2.3.0",
+    "@styled-system/css": "^5.1.5",
     "babel-plugin-styled-components": "^2.1.1",
+    "color": "^4.2.3",
     "gatsby": "^5.16.1",
     "gatsby-plugin-mdx": "^5.16.0",
     "gatsby-plugin-styled-components": "^6.16.0",
@@ -29,9 +31,13 @@
     "styled-system": "^5.1.5"
   },
   "devDependencies": {
+    "@types/color": "^4.2.1",
     "@types/node": "^24.0.0",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.1",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@types/styled-components": "^5.1.36",
+    "@types/styled-system": "^5.1.26",
+    "@types/styled-system__css": "^5.0.22",
     "typescript": "^5.0.4"
   },
   "overrides": {

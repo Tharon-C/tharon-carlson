@@ -1,18 +1,24 @@
 import React from 'react';
 import { TimelineMax } from 'gsap/all';
 
-class Dude extends React.Component {
-  constructor(props) {
-    super(props);
-    this.arm = null;
-    this.armR = null;
-    this.armUR = null;
-    this.head = null;
+type Props = {
+  width?: string
+  x?: string
+  y?: string
+}
 
-    this.LeftArmTL = null;
-    this.RightArmTL2 = null;
-    this.HeadTL = null;
-  }
+class Dude extends React.Component<Props> {
+  // The SVG groups the animations drive.
+  head: SVGGElement | null = null
+  arm: SVGGElement | null = null
+  armR: SVGGElement | null = null
+  armUR: SVGPathElement | null = null
+  handR: SVGRectElement | null = null
+
+  LeftArmTL: TimelineMax | null = null
+  RightArmTL: TimelineMax | null = null
+  HeadTL: TimelineMax | null = null
+
   componentDidMount() {
     this.LeftArmTL = new TimelineMax({repeat: -1})
     .to(this.arm, .3, { rotation: -5 })
@@ -45,6 +51,11 @@ class Dude extends React.Component {
     .to(this.head, 5, { rotation: 0 })
     .to(this.head, 2, { rotation: 3 })
     .yoyo(true);
+  }
+  componentWillUnmount() {
+    this.LeftArmTL?.kill()
+    this.RightArmTL?.kill()
+    this.HeadTL?.kill()
   }
   render() {
     return (

@@ -1,28 +1,29 @@
-import * as React from "react";
-import type { HeadFC, PageProps } from "gatsby";
-import { graphql } from 'gatsby';
-import Text from '../../components/Text';
-import Main from '../../components/Main';
-import Layout from '../../components/Layout';
-import Banner from '../../components/Banner';
-import Seo from "../../components/Seo";
+import * as React from "react"
+import type { HeadFC, PageProps } from "gatsby"
+import { graphql } from 'gatsby'
+import Text from '../../components/Text'
+import Main from '../../components/Main'
+import Layout from '../../components/Layout'
+import Banner from '../../components/Banner'
+import Seo from "../../components/Seo"
 
-const IndexPage: React.FC<PageProps> = ({ data, children }) => {
+const BlogPost = ({ data, children }: PageProps<Queries.BlogPostQuery>) => {
+  const frontmatter = data.mdx?.frontmatter
   return (
-    <Layout isMain={true}>
-        <Banner />
-        <Main className="Content">
-         <Text as="h1">{data.mdx.frontmatter.title}</Text>
-          <Text as="h2">{data.mdx.frontmatter.description}</Text>
-          <Text>{data.mdx.frontmatter.date}</Text>
-          {children}
-        </Main>
+    <Layout>
+      <Banner />
+      <Main className="Content">
+        <Text as="h1">{frontmatter?.title}</Text>
+        <Text as="h2">{frontmatter?.description}</Text>
+        <Text>{frontmatter?.date}</Text>
+        {children}
+      </Main>
     </Layout>
   )
 }
 
 export const query = graphql`
-  query ($id: String) {
+  query BlogPost($id: String) {
     mdx(id: {eq: $id}) {
       frontmatter {
         title
@@ -33,6 +34,8 @@ export const query = graphql`
   }
 `
 
-export default IndexPage
+export default BlogPost
 
-export const Head: HeadFC = ({data}) => <Seo title={data.mdx.frontmatter.title} />
+export const Head: HeadFC<Queries.BlogPostQuery> = ({ data }) => (
+  <Seo title={data.mdx?.frontmatter?.title} />
+)
