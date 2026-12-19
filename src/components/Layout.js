@@ -5,6 +5,10 @@ import Header from '../components/Header'
 import theme from '../theme'
 
 const GlobalStyle = createGlobalStyle`
+  /* The page's own background, so it fills the notch, the home bar and overscroll on an iPhone. */
+  html, body {
+    background-color: ${({ pageBg }) => pageBg};
+  }
   body {
     * {
       box-sizing: border-box;
@@ -54,6 +58,11 @@ const GlobalStyle = createGlobalStyle`
 `
 const Wrapper = styled.div`
   min-height: 100vh;
+  /* Clear of the notch, the rounded corners and the home bar (viewport-fit=cover in html.js). */
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
   ${color}
 `;
 
@@ -63,7 +72,7 @@ const TemplateWrapper = ({ children, isLanding }) => {
   return (
     <ThemeProvider theme={theme}>
       <Wrapper bg={isLanding && 'sky.day'}>
-        <GlobalStyle/>
+        <GlobalStyle pageBg={isLanding ? theme.colors.sky.day : 'white'}/>
         <Header isLanding={isLanding}/>
         <div>{children}</div>
       </Wrapper>

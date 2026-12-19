@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  # Gatsby 5.16 supports Node 18 to 25; 24 is the newest LTS it supports. Keep in step with .nvmrc.
+  NODE_VERSION = "24"

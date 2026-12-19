@@ -1,14 +1,9 @@
-import React, { Component, PropTypes } from 'react';
+import React, { Component } from 'react';
 
 export default class House extends Component {
     constructor(props) {
         super(props);
     }
-
-    static propTypes = {
-        className: PropTypes.string,
-        children: PropTypes.node,
-    };
 
     render() {
         let trimColor = "tomato";
