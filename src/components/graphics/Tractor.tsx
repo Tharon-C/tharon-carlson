@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useId } from 'react'
 import styled, { css, keyframes } from 'styled-components'
 
 // A small red tractor pulling a flail mower, facing right (flip it with scaleX(-1) to face left).
@@ -64,7 +64,21 @@ const Wheel = ({ className, cx, cy, r }: { className: string, cx: number, cy: nu
   </g>
 )
 
-const Tractor = ({ moving = false, speed = 25, className }: Props) => (
+// The guy from the home page (graphics/Dude), head and shoulders, sitting in the cab. His shapes
+// are copied from Dude at a scale that fits the window; the window clips him at the chest.
+const DRIVER_SCALE = 0.027
+const Driver = () => (
+  <g transform={`translate(${12.5 - 470 * DRIVER_SCALE} ${5.5 - 15 * DRIVER_SCALE}) scale(${DRIVER_SCALE})`}>
+    <path fill="#c96728" d="M533,468.76H369.91c-8.53,0-15.51-7.74-15.51-17.2L318.28,203.68c0-9.46,7-17.2,15.51-17.2L533,188.15c8.53,0,15.51,7.74,15.51,17.2V451.56C548.53,461,541.55,468.76,533,468.76Z"/>
+    <ellipse fill="#eabc89" cx="470.19" cy="111.3" rx="94.89" ry="66.07" transform="translate(225.9 528.18) rotate(-72.95)"/>
+    <path fill="#895c2c" d="M392.51,66.69l20.84-7.53,9.25-32h25.94l21-11.3L499.54,0l-0.2,17.72,22.82,0.75-4.56,16.2,22.62,9.06L556.9,76.11l-18.34,28.25S535.93,98.08,527,92.79c-3-1.76-6.7,5.61-11.25,4.34-4.17-1.16-9.06-11-14.76-11.35-9.21-.51-20.54.37-34.46,3.5-6.42,1.45-19.28,22-19.28,22l-11.62-9.48s0.36-36.4-21.35-17.42c-1.89,1.41-11.28,45.92-15.57,41.94C393,121.09,392.51,66.69,392.51,66.69Z"/>
+  </g>
+)
+
+const Tractor = ({ moving = false, speed = 25, className }: Props) => {
+  // Each tractor on the page needs its own id for the window's clip path.
+  const windowId = useId()
+  return (
   <Svg $moving={moving} $speed={speed} className={className} viewBox={`${VIEW_LEFT} 0 ${TRACTOR_WIDTH} 34`} aria-hidden="true">
     {/* The flail mower: a low housing just off the ground, on a hitch arm, with a roller at the back. */}
     <g>
@@ -81,7 +95,13 @@ const Tractor = ({ moving = false, speed = 25, className }: Props) => (
       <rect x="4" y="2" width="17" height="2.5" rx="1" fill={redDark} />
       <rect x="5" y="4" width="2" height="12" fill={red} />
       <rect x="18" y="4" width="2" height="12" fill={red} />
+      <clipPath id={windowId}>
+        <rect x="7" y="4.5" width="11" height="9" />
+      </clipPath>
       <rect x="7" y="4.5" width="11" height="9" fill={glass} />
+      <g clipPath={`url(#${windowId})`}>
+        <Driver />
+      </g>
       {/* Hood and chassis */}
       <rect x="19" y="11" width="23" height="6" rx="1.5" fill={red} />
       <rect x="4" y="14" width="40" height="9" rx="2" fill={red} />
@@ -92,6 +112,7 @@ const Tractor = ({ moving = false, speed = 25, className }: Props) => (
     <Wheel className="rear" cx={13} cy={24} r={REAR_RADIUS} />
     <Wheel className="front" cx={38} cy={28.5} r={FRONT_RADIUS} />
   </Svg>
-)
+  )
+}
 
 export default Tractor
