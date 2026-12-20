@@ -1,7 +1,7 @@
 import React from 'react'
 import styled, { css, keyframes } from 'styled-components'
 
-// A small red tractor towing a harrow, facing right (flip it with scaleX(-1) to face left).
+// A small red tractor pulling a flail mower, facing right (flip it with scaleX(-1) to face left).
 // The wheels turn and the body bumps along while `moving` is set; moving it across the page is up to the parent.
 
 const red = '#d6332b'
@@ -19,8 +19,8 @@ const bump = keyframes`
   to { transform: translateY(-0.6px); }
 `
 
-// The drawing's width, in its own units, harrow included. The tractor runs from 0 to 48;
-// the harrow hangs off the back, to the left of 0.
+// The drawing's width, in its own units, mower included. The tractor runs from 0 to 48;
+// the mower hangs off the back, to the left of 0.
 export const TRACTOR_WIDTH = 62
 const VIEW_LEFT = -14
 const REAR_RADIUS = 9.5
@@ -66,14 +66,12 @@ const Wheel = ({ className, cx, cy, r }: { className: string, cx: number, cy: nu
 
 const Tractor = ({ moving = false, speed = 25, className }: Props) => (
   <Svg $moving={moving} $speed={speed} className={className} viewBox={`${VIEW_LEFT} 0 ${TRACTOR_WIDTH} 34`} aria-hidden="true">
-    {/* The harrow: a drawbar to the hitch, a frame, and three tines raking the ground. */}
+    {/* The flail mower: a low housing just off the ground, on a hitch arm, with a roller at the back. */}
     <g>
-      <rect x="-5" y="21.5" width="10" height="1.5" fill={metal} />
-      <rect x="-13" y="18.5" width="9" height="4" rx="0.8" fill={red} />
-      <rect x="-13" y="20.5" width="9" height="2" fill="black" fillOpacity="0.11" />
-      {[-12, -9, -6].map(x => (
-        <path key={x} d={`M${x} 22.5 h1.4 l-0.5 10.9 h-1.6 z`} fill={metal} />
-      ))}
+      <path d="M-1 26.5 L4.5 21.5 L5.5 22.7 L0 27.7 Z" fill={metal} />
+      <path d="M-13 33 V27.5 Q-13 25.5 -11 25.5 H-0.5 L1 27.5 V33 Z" fill={red} />
+      <rect x="-13" y="30" width="14" height="3" fill="black" fillOpacity="0.11" />
+      <circle cx="-12" cy="32" r="1.5" fill={metal} />
     </g>
     <g className="body">
       {/* Exhaust */}
