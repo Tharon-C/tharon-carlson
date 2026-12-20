@@ -34,7 +34,6 @@ const config: GatsbyConfig = {
         name: 'images',
       },
     },
-    "gatsby-plugin-mdx",
   ]
 };
 

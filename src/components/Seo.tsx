@@ -1,9 +1,13 @@
 import * as React from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
 
-const Seo = ({ title }) => {
-  const data = useStaticQuery(graphql`
-    query {
+type Props = {
+  title?: string | null
+}
+
+const Seo = ({ title }: Props) => {
+  const data = useStaticQuery<Queries.SeoQuery>(graphql`
+    query Seo {
       site {
         siteMetadata {
           title
@@ -13,7 +17,7 @@ const Seo = ({ title }) => {
   `)
 
   return (
-    <title>{title} | {data.site.siteMetadata.title}</title>
+    <title>{title} | {data.site?.siteMetadata?.title}</title>
   )
 }
 

@@ -3,15 +3,15 @@ import type { HeadFC, PageProps } from "gatsby";
 //import 'prismjs/themes/prism-tomorrow.css'
 import Cabin from '../components/graphics/Cabin';
 import Main from '../components/Main';
-import ArchiveLinks from '../components/EntryLinks';
+import EntryLinks from '../components/EntryLinks';
 import Layout from '../components/Layout';
 import Seo from "../components/Seo";
 
-const IndexPage: React.FC<PageProps> = () => {
+const IndexPage = (_props: PageProps) => {
   return (
-    <Layout isLanding={true}>
+    <Layout isLanding>
         <Main>
-          <ArchiveLinks
+          <EntryLinks
             style={{
               zIndex: 999,
               width: "75%",

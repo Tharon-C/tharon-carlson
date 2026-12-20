@@ -1,10 +1,16 @@
 import React from 'react'
 import styled, { ThemeProvider, createGlobalStyle } from 'styled-components'
 import { color } from 'styled-system'
+import type { ColorProps } from 'styled-system'
 import Header from '../components/Header'
 import theme from '../theme'
 
-const GlobalStyle = createGlobalStyle`
+const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
+  /* The page's own background, so it fills the notch, the home bar and overscroll on an iPhone.
+     Only on html: a background on body would paint over the Banner, which sits at z-index -1. */
+  html {
+    background-color: ${({ pageBg }) => pageBg};
+  }
   body {
     * {
       box-sizing: border-box;
@@ -52,18 +58,27 @@ const GlobalStyle = createGlobalStyle`
     }
   }
 `
-const Wrapper = styled.div`
+const Wrapper = styled.div<ColorProps>`
   min-height: 100vh;
+  /* Clear of the notch, the rounded corners and the home bar (viewport-fit=cover in html.js). */
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
   ${color}
-`;
+`
 
+type Props = {
+  children?: React.ReactNode
+  // The landing page: sky background and a larger header.
+  isLanding?: boolean
+}
 
-
-const TemplateWrapper = ({ children, isLanding }) => {
+const TemplateWrapper = ({ children, isLanding = false }: Props) => {
   return (
     <ThemeProvider theme={theme}>
-      <Wrapper bg={isLanding && 'sky.day'}>
-        <GlobalStyle/>
+      <Wrapper bg={isLanding ? 'sky.day' : undefined}>
+        <GlobalStyle pageBg={isLanding ? theme.colors.sky.day : 'white'}/>
         <Header isLanding={isLanding}/>
         <div>{children}</div>
       </Wrapper>

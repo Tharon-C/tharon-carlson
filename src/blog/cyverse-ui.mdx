@@ -12,32 +12,34 @@ tags:
   - design system
   - component library
 ---
-At CyVerse on the Atmosphere team, there were common issues that come with a large code base. The team had legacy code to maintain and new features to implement into an existing system. There were consistency issues, unhealthy CSS, and UX problems, as evident by the support tickets the team was receiving. Without a formal designer role, the team decided to leverage a design system and component library to help gain consistency, improve UX, and speed up production.
+At CyVerse, on the Atmosphere team, we had the common issues that come with a large code base. We had legacy code to maintain and new features to build into an existing system. There were consistency issues, unhealthy CSS, and UX problems, as the support tickets we were receiving made clear. Without a formal designer role, we decided to lean on a design system and component library to gain consistency, improve UX, and speed up production.
 
 ## No Designer
-The team had no formal designer role, so we wanted a way to steer design systematically. We decided that one of the developers would assume the role of designer part-time for new features and establish design patterns that could be followed by other developers. This allowed them to move quickly to improve the app more holistically without adding to the problem and then back fill with more intentional design starting with major offenders first.
+We had no formal designer role, so we wanted a way to steer design systematically. We decided that one of the developers would take on the designer role part-time for new features and establish design patterns the other developers could follow. This let us move quickly to improve the app more holistically without adding to the problem, then backfill with more intentional design, starting with the worst offenders.
 
 ## A Design System
-A design system is a collection of parts that work together in an interconnected whole. It is a set of principles and procedures according to which a framework can be built. Programmers work well within systems or frameworks so without a design background, these principles can be applied to common patterns, getting the team a long way without having to design every screen directly.
+A design system is a collection of parts that work together as an interconnected whole. It is a set of principles and procedures on which a framework can be built. Programmers work well within systems and frameworks, so even without a design background, we could apply these principles to common patterns and get a long way without designing every screen directly.
 
 ### Design Patterns
-Most features can be broken down or abstracted to common patterns. By recognizing these patterns and formalizing them into design patterns, the team can approach new features by determining what patterns we constitute. These patterns are built on the design system, acting as the underlying structure.
+Most features can be broken down or abstracted into common patterns. By recognizing these patterns and formalizing them into design patterns, we could approach a new feature by working out which patterns it was made of. These patterns are built on the design system, which acts as their underlying structure.
 
 ### Material Design
-A design system needs good documentation and although not perfect, Material Design is comprehensive. The team made a decision early on to leverage this as a starting point. This allowed them to focus on designing and documenting patterns that are specific to their product.
+A design system needs good documentation, and Material Design, although not perfect, is comprehensive. We decided early on to use it as a starting point. This let us focus on designing and documenting the patterns specific to our product.
 
 ## Component Library
-A component library is the way the team can capture, document, and consume these patterns. We are code and versioned. We are a source of truth and give the team a consistent UI that is maintainable.
+A component library is how we captured, documented, and consumed these patterns. Components are code, and they are versioned. They became our source of truth and gave us a consistent UI that is maintainable.
 
 ### Atomic Design
-Atomic design is a term coined by Brad Frost. The idea is to break larger components into smaller, more composable components. Rather than having an input with a label and a radio button with a label, the label is its own component and used to make both. This composability helps with maintainability and consistency.
+Atomic design is a methodology coined by Brad Frost. The idea is to break larger components into smaller, more composable ones. Rather than having an input with a label and a radio button with a label, the label is its own component, used to build both. This composability helps with maintainability and consistency.
 
-### Material UI
-Just like Material Design, Material UI allowed the team to focus by providing a general well-documented base to work from. Not only does Material UI follow Material Design as its pattern library, but it is also atomic and has a solid theming system.
+### Material-UI
+Just like Material Design, Material-UI let us focus by providing a general, well-documented base to work from. Not only does Material-UI follow Material Design as its pattern library, it is also atomic and has a solid theming system.
 
 ## CyVerse-UI
-The team had a well-documented design system in Material Design and a robust set of components that could actualize that system in Material-UI. However, their app had very specific but repeatable problems and solutions that were not present. Material Design has room for interpretation, and in some cases, the team felt we had better solutions to their problems. Material-UI is built with an Atomic Design philosophy, so larger organisms needed to be made specific to their app.
+We had a well-documented design system in Material Design and a robust set of components that could actualize that system in Material-UI. However, our app had very specific but repeatable problems whose solutions neither one provided. Material Design leaves room for interpretation, and in some cases we felt we had better solutions to our problems. Material-UI is built with an Atomic Design philosophy, so the larger organisms needed to be made specific to our app.
 
-To maintain consistency, the team needed to extend the design system and component library to maintain their own specific patterns. For this, we created CyVerse-UI. We used Material-UI as much as possible for the lower level "atoms" to build their higher-level components. By documenting each component with examples of how to use and explanations about when to use them, their component library could double as their design system and style guide.
+To maintain consistency, we needed to extend the design system and component library with our own patterns. For this, we created CyVerse-UI. We used Material-UI as much as possible for the lower-level "atoms" and built our higher-level components on top of them. By documenting each component with examples of how to use it and explanations of when to use it, our component library doubled as our design system and style guide.
 
-Originally, the team had started the project as Troposphere-UI, the name of the front-end to their team's application. After other teams learned
+We originally started the project as Troposphere-UI, after Atmosphere, our team's product. After other teams learned about it, they wanted the same consistency in their own products, so we renamed it CyVerse-UI and opened it up to the whole organization. That changed how we thought about the library. It was no longer one team's toolkit but a shared language for every CyVerse product, so the patterns we documented had to make sense outside of Atmosphere, and the components had to be flexible enough to span and unify a suite of products.
+
+A design system and component library won't replace a designer, but they gave a team of developers a way to make design decisions once, document them, and reuse them everywhere. Our UI became more consistent, and new features came together faster because so many of the decisions had already been made.
