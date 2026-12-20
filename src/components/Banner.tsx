@@ -94,15 +94,21 @@ type Drive = {
   speed: number
 }
 
-// From just off the right edge, across the full width and off the left edge, over and over.
+// It turns 1% of the width past each edge, so not a pixel of it shows while it turns.
+const MARGIN = 1
+// Seconds to cross once: from just off one edge to just off the other.
+const crossing = ({ tractorWidth, speed }: Drive) => (100 + tractorWidth + 2 * MARGIN) / speed
+
+// From just off the right edge, across the full width and off the left edge, then back again
+// the other way, over and over.
 const Track = styled.div<{ $drive: Drive }>`
   position: absolute;
   left: 0;
   top: ${({ $drive }) => $drive.horizon}%;
   width: 100%;
   transform: translateX(100%);
-  ${({ $drive: { tractorWidth, speed } }) => css`
-    animation: ${move(100, -tractorWidth)} ${(100 + tractorWidth) / speed}s linear infinite;
+  ${({ $drive }) => css`
+    animation: ${move(100 + MARGIN, -$drive.tractorWidth - MARGIN)} ${crossing($drive)}s linear infinite alternate;
   `}
   @media (prefers-reduced-motion: reduce) {
     /* Parked in front of the trees. */
@@ -110,22 +116,35 @@ const Track = styled.div<{ $drive: Drive }>`
     transform: translateX(${({ $drive }) => $drive.parked}%);
   }
 `
-const PastureTractor = styled(Tractor)<{ $width: number }>`
-  width: ${({ $width }) => $width}%;
-  /* Wheels on the pasture's edge, sunk in a touch, and turned to face left. */
-  transform: translateY(-92%) scaleX(-1);
+// Wheels on the pasture's edge, sunk in a touch. It faces left on the way out and turns to face
+// right for the way back while it is off the edge, where no one sees it turn.
+const LEFT = 'translateY(-92%) scaleX(-1)'
+const RIGHT = 'translateY(-92%) scaleX(1)'
+const turnAround = keyframes`
+  0% { transform: ${LEFT}; }
+  50% { transform: ${RIGHT}; }
+  100% { transform: ${RIGHT}; }
+`
+// One turn-around animation spans both crossings, so it stays in step with the track.
+const PastureTractor = styled(Tractor)<{ $drive: Drive }>`
+  width: ${({ $drive }) => $drive.tractorWidth}%;
+  transform: ${LEFT};
+  animation: ${turnAround} ${({ $drive }) => 2 * crossing($drive)}s step-end infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `
 
 // The trees and mountains on the right start at x 839 of 1317 on desktop and 282 of 376 on mobile.
 // Desktop drives about 12px a second on a 1317px screen; mobile goes a bigger share of its
 // narrower picture each second, so it doesn't crawl.
 const desktop: Drive = { horizon: 60.75, parked: 59, tractorWidth: 4.5, speed: 0.9 }
-const mobile: Drive = { horizon: 48.05, parked: 70, tractorWidth: 4.5, speed: 2 }
+const mobile: Drive = { horizon: 48.05, parked: 70, tractorWidth: 8, speed: 2 }
 
 const DrivingTractor = ({ drive }: { drive: Drive }) => (
   <Track $drive={drive}>
     {/* Its speed in its own units: the share of the width a second, times its units per share. */}
-    <PastureTractor moving speed={drive.speed * TRACTOR_WIDTH / drive.tractorWidth} $width={drive.tractorWidth} />
+    <PastureTractor moving speed={drive.speed * TRACTOR_WIDTH / drive.tractorWidth} $drive={drive} />
   </Track>
 )
 
