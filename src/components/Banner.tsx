@@ -129,8 +129,10 @@ const DrivingTractor = ({ drive }: { drive: Drive }) => (
   </Track>
 )
 
+// Between the small and medium breakpoints the nav links sit beside the small logo, so the
+// header is about 40px shorter; the extra height keeps the content clear of the hills.
 const Banner = () => (
-  <Box height="100px">
+  <Box height={['100px', '150px', '100px']}>
     <BannerWrapper>
       <Sky />
       <Landscape display={['none', 'none', 'block']}>

@@ -79,6 +79,24 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
       margin-bottom: 24px;
     }
 
+    /* Lists read like paragraphs: same size, width, and spacing. */
+    ul, ol {
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 0 32px;
+      padding-left: 24px;
+    }
+    li + li,
+    li > ul,
+    li > ol {
+      margin-top: 8px;
+    }
+    li > ul,
+    li > ol {
+      margin-bottom: 0;
+      font-size: inherit;
+    }
+
     /* Images keep their own size, up to the text column. */
     img {
       display: block;
@@ -96,7 +114,7 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
       padding: 0.15em 0.35em;
     }
     pre {
-      max-width: 700px;
+      max-width: 600px;
       overflow-x: auto;
       background: ${({ theme }) => theme.colors.grey1};
       border-radius: 8px;
