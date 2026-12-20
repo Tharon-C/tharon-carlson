@@ -3,9 +3,59 @@ import { layout } from 'styled-system'
 import type { LayoutProps } from 'styled-system'
 import banner from '../images/banner.svg'
 import mobileBanner from '../images/mobile-banner.svg'
+import clouds from '../images/Clouds.svg'
 import styled, { css, keyframes } from 'styled-components'
 import Box from './Box'
 import Tractor, { TRACTOR_WIDTH } from './graphics/Tractor'
+
+// The home page's clouds, drifting right across the sky behind the logo, the links and the mountains.
+// The picture repeats every half of its width (800 of 1600), so sliding it along by one repeat loops
+// without a jump. The sky is only as tall as the clouds should reach; the landscape covers the rest.
+const CLOUDS_WIDTH = 1600
+// The same 16px a second as on the home page.
+const CLOUDS_SPEED = 16
+
+const drift = (repeat: number) => keyframes`
+  from { transform: translateX(0); }
+  to { transform: translateX(${repeat}px); }
+`
+// The clouds at a scale: the picture's width, starting one repeat off the left edge.
+const cloudLayer = (scale: number) => {
+  const width = CLOUDS_WIDTH * scale
+  const repeat = width / 2
+  return css`
+    left: -${repeat}px;
+    background-size: ${width}px auto;
+    animation: ${drift(repeat)} ${repeat / CLOUDS_SPEED}s linear infinite;
+  `
+}
+
+const Sky = styled.div`
+  position: relative;
+  height: 185px;
+  overflow: hidden;
+  background-color: ${({ theme }) => theme.colors.sky.day};
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    background-image: url(${clouds});
+    background-repeat: repeat-x;
+    ${cloudLayer(1)}
+  }
+  @media (max-width: ${({ theme }) => theme.breakPoints.medium}px) {
+    &::before {
+      ${cloudLayer(0.6)}
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      animation: none;
+    }
+  }
+`
 
 const BannerWrapper = styled.div`
  position: absolute;
@@ -89,7 +139,7 @@ const DrivingTractor = ({ drive }: { drive: Drive }) => (
 const Banner = () => (
   <Box height={[ '100px', '150px', '200px']}>
     <BannerWrapper>
-      <Box bg="sky.day" height="185px" width="100%"/>
+      <Sky />
       <Landscape display={['none', 'none', 'block']}>
         <img src={banner} alt="" />
         <DrivingTractor drive={desktop} />
