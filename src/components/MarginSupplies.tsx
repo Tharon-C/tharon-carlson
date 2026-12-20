@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import Pen from './graphics/Pen'
 import Pencil from './graphics/Pencil'
 
-// A pen and a pencil lying in the right margin beside a post, each a little off straight and
+// A pen and a pencil lying in the right margin beside a post or the About page, each a little off straight and
 // staggered down the page. They are 5.5in long, true to size, so they only show where the margin
 // beside the 600px text column is wide enough to hold them.
 
