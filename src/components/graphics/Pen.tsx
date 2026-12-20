@@ -13,37 +13,37 @@ const ink = '#212121'
 const magenta = '#9b1b8f'
 
 const Pen = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 -6 528 34" aria-hidden="true">
+  <svg className={className} viewBox="0 -8 528 47" aria-hidden="true">
     {/* Black plug in the back end */}
-    <rect x="500" y="2" width="28" height="20" rx="4" fill={ink} />
+    <rect x="500" y="3" width="28" height="30" rx="5" fill={ink} />
     {/* Barrel */}
-    <rect x="146" y="0" width="362" height="24" rx="2" fill={body} />
+    <rect x="146" y="0" width="362" height="36" rx="3" fill={body} />
     {/* Printing: the logo, PIGMA over MICRON, the size, the small print, the rule and the seal */}
-    <rect x="168" y="5" width="15" height="14" fill={ink} />
-    <circle cx="175.5" cy="12" r="4" fill="white" />
-    {[192, 208, 224, 240, 256].map(x => (
-      <rect key={x} x={x} y="4.5" width="5" height="2.5" fill={magenta} />
+    <rect x="168" y="7.5" width="21" height="21" fill={ink} />
+    <circle cx="178.5" cy="18" r="6" fill="white" />
+    {[198, 216, 234, 252, 270].map(x => (
+      <rect key={x} x={x} y="6" width="7" height="3.5" fill={magenta} />
     ))}
-    <rect x="188" y="9" width="88" height="8" rx="1" fill={ink} />
-    <rect x="281" y="8" width="13" height="9" rx="1" fill={magenta} />
-    <rect x="302" y="7" width="54" height="2" fill={ink} />
-    <rect x="302" y="11" width="54" height="2" fill={ink} />
-    <rect x="302" y="15" width="48" height="2" fill={ink} />
-    <rect x="188" y="19.5" width="210" height="1" fill={magenta} />
-    <circle cx="418" cy="12" r="6.5" fill="none" stroke={ink} strokeWidth="1.2" />
-    <rect x="414.5" y="10.5" width="7" height="3" fill={ink} />
+    <rect x="196" y="13" width="96" height="12" rx="1.5" fill={ink} />
+    <rect x="298" y="12" width="17" height="13" rx="1.5" fill={magenta} />
+    <rect x="324" y="10.5" width="58" height="3" fill={ink} />
+    <rect x="324" y="16.5" width="58" height="3" fill={ink} />
+    <rect x="324" y="22.5" width="50" height="3" fill={ink} />
+    <rect x="196" y="29" width="204" height="1.2" fill={magenta} />
+    <circle cx="424" cy="18" r="9" fill="none" stroke={ink} strokeWidth="1.5" />
+    <rect x="419" y="16" width="10" height="4" fill={ink} />
     {/* Cap, a touch wider than the barrel, with a ring where it meets it */}
-    <rect x="10" y="-1.5" width="140" height="27" rx="3" fill={cap} />
-    <rect x="146" y="-1.5" width="4" height="27" fill="black" fillOpacity="0.08" />
+    <rect x="10" y="-2.5" width="140" height="41" rx="4" fill={cap} />
+    <rect x="146" y="-2.5" width="4" height="41" fill="black" fillOpacity="0.08" />
     {/* Chrome end of the cap */}
-    <rect x="0" y="-0.5" width="18" height="25" rx="4" fill={chrome} />
-    <rect x="2" y="3" width="14" height="4" rx="2" fill="white" fillOpacity="0.6" />
+    <rect x="0" y="-1" width="18" height="38" rx="5" fill={chrome} />
+    <rect x="2" y="4" width="14" height="6" rx="3" fill="white" fillOpacity="0.6" />
     {/* Shaded side of the whole pen */}
-    <rect x="0" y="17" width="500" height="8.5" fill="black" fillOpacity="0.11" />
+    <rect x="0" y="25.5" width="500" height="13" fill="black" fillOpacity="0.11" />
     {/* Chrome clip along the cap */}
-    <rect x="14" y="-6" width="124" height="6" rx="2" fill={chrome} />
-    <rect x="14" y="-6" width="124" height="2" rx="1" fill="white" fillOpacity="0.5" />
-    <rect x="132" y="-6" width="8" height="8" rx="2" fill={chrome} />
+    <rect x="14" y="-8" width="124" height="7" rx="2.5" fill={chrome} />
+    <rect x="14" y="-8" width="124" height="2.5" rx="1.2" fill="white" fillOpacity="0.5" />
+    <rect x="131" y="-8" width="9" height="10" rx="2.5" fill={chrome} />
   </svg>
 )
 
