@@ -1,7 +1,7 @@
 import React from 'react'
 import styled, { css, keyframes } from 'styled-components'
 
-// A small red tractor, facing right. The wheels turn and the body bumps along while `moving` is set;
+// A small red tractor, facing right (flip it with scaleX(-1) to face left). The wheels turn and the body bumps along while `moving` is set;
 // moving it across the page is up to the parent.
 
 const red = '#d6332b'
