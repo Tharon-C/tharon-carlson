@@ -42,7 +42,7 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
     a {
       display: inline;
       color: ${({ theme }) => theme.colors.primary};
-      border-bottom: 3px solid ${({ theme }) => theme.colors.primaryPale};
+      border-bottom: 5px solid ${({ theme }) => theme.colors.primaryPale};
       transition: border-color 0.15s ease-in-out;
     }
     a:visited {
