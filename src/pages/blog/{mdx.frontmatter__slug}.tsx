@@ -6,6 +6,7 @@ import Main from '../../components/Main'
 import Layout from '../../components/Layout'
 import Banner from '../../components/Banner'
 import Seo from "../../components/Seo"
+import MarginSupplies from '../../components/MarginSupplies'
 
 const BlogPost = ({ data, children }: PageProps<Queries.BlogPostQuery>) => {
   const frontmatter = data.mdx?.frontmatter
@@ -13,6 +14,7 @@ const BlogPost = ({ data, children }: PageProps<Queries.BlogPostQuery>) => {
     <Layout>
       <Banner />
       <Main className="Content">
+        <MarginSupplies />
         <Text as="h1">{frontmatter?.title}</Text>
         <Text as="h2">{frontmatter?.description}</Text>
         <Text>{frontmatter?.date}</Text>
