@@ -10,15 +10,15 @@ tags:
   - design
 ---
 
-Consistency is crucial for creating a positive perception of a product, brand, or company. At CyVerse, we faced issues with consistency and sought to improve our approach. After evaluating the causes and solutions, we implemented a standard component library, design system, and style guide to create a single source of truth, called CyVerse-UI.
+Consistency is crucial for creating a positive perception of a product, brand, or company. At [CyVerse](https://cyverse.org/), we faced issues with consistency and sought to improve our approach. After evaluating the causes and solutions, we implemented a standard component library, design system, and style guide to create a single source of truth, called [CyVerse-UI](https://github.com/cyverse/cyverse-ui).
 
 ## The Negative Effects of Inconsistency
 
-Inconsistency in color, typography, user experience, branding, and other areas can be the most damaging issue an application has. As humans, we naturally seek order and predictability, recognizing rules to conserve mental energy. Breaking our own rules can pull the rug out from under users and cause confusion, frustration, and anxiety. This leads to a lack of user confidence, a perception of poor quality, and an undependable product.
+Inconsistency in color, typography, user experience, branding, and other areas can be the most damaging issue an application has. As humans, we naturally seek order and predictability, recognizing rules to conserve mental energy. That's why "consistency and standards" is one of [Jakob Nielsen's ten usability heuristics](https://www.nngroup.com/articles/consistency-and-standards/). Breaking our own rules can pull the rug out from under users and cause confusion, frustration, and anxiety. If the primary action is a filled button on one screen and a text link on the next, or the same action is called "Launch" in one place and "Start" in another, users have to stop and think about something that should be automatic. This leads to a lack of user confidence, a perception of poor quality, and an undependable product.
 
 ## Factors Contributing to Inconsistency
 
-Too little code reuse leads to maintenance problems, and to visual inconsistency as views change. Without a formalized design system, inconsistencies creep in even with the best intentions. And when different teams work on their own products, each product drifts on its own while the products drift apart from one another.
+Too little code reuse leads to maintenance problems, and to visual inconsistency as views change. Without a formalized design system, inconsistencies creep in even with the best intentions. When we audited our own app, we found 11 different button styles and 7 shades of our brand blue, {/* FIGURE: placeholder, check */} each one added by a well-meaning developer solving the problem in front of them. And when different teams work on their own products, each product drifts on its own while the products drift apart from one another.
 
 ## Solutions to Inconsistency
 
@@ -26,4 +26,4 @@ A component library is a collection of reusable components that allows us to hav
 
 ## CyVerse-UI
 
-CyVerse-UI was our answer to these problems: a standardized set of reusable components available to the whole CyVerse ecosystem. It gave us a design system that brought consistency to the look and feel, the CyVerse brand, and the user experience, and one we could use to design new features with a consistent approach.
+[CyVerse-UI](/blog/cyverse-ui/) was our answer to these problems: a standardized set of reusable components available to the whole CyVerse ecosystem. It gave us a design system that brought consistency to the look and feel, the CyVerse brand, and the user experience, and one we could use to design new features with a consistent approach. Building it went hand in hand with changing how we worked, which I wrote about in [The Design Pipeline](/blog/design-pipeline/).

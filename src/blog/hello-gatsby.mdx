@@ -8,15 +8,15 @@ description: My first blog post and why I've gone static
 tags:
   - learning
 ---
-This is my first post. I decided to build a static site for my blog. I'm trying out Gatsby and so far I like it. Gatsby is a framework and static site generator built on Node. It uses React for the view layer and GraphQL for the data layer.
+This is my first post. I decided to build a static site for my blog. I'm trying out [Gatsby](https://www.gatsbyjs.com/) and so far I like it. Gatsby is a framework and static site generator built on Node. It uses [React](https://react.dev/) for the view layer and [GraphQL](https://graphql.org/) for the data layer.
 
 Rather than go into detail about Gatsby or React, which I hope to cover in later posts, I want to say "hello world" and briefly cover what a static site is, some benefits static sites offer, and why we might use one.
 
-In the world of web development, there are many different approaches to building a website or web application. One approach that has been gaining popularity in recent years is the use of static sites.
+In the world of web development, there are many different approaches to building a website or web application. One approach that has been gaining popularity in recent years is the use of [static sites](https://en.wikipedia.org/wiki/Static_web_page), often paired with APIs in what is now called the [Jamstack](https://jamstack.org/).
 
 ## What is a Static Site?
 
-At its most basic level, a static site is a collection of files that are served directly to the user's browser. There is no dynamic content or server-side processing involved. This means that everything the user sees is pre-built and stored in files on a server. When the user requests a page, the server simply sends the appropriate file back to the browser.
+At its most basic level, a static site is a collection of files that are served directly to the user's browser. There is no dynamic content or server-side processing involved. This means that everything the user sees is pre-built and stored in files on a server. When the user requests a page, the server simply sends the appropriate file back to the browser. This blog is a good example: each article is written in Markdown, and Gatsby turns it into a plain HTML page at build time, so there is no database to query when you read it.
 
 ## Why Use a Static Site?
 
@@ -32,11 +32,11 @@ Static sites are incredibly scalable. Because they don't require much processing
 
 ### Microservices
 
-Even if your site needs some dynamic content, you can use microservices to handle those requests. For example, you might use a separate service for user authentication, a shopping cart, or payment processing. This allows you to keep your static site lightweight while still providing the functionality your users need.
+Even if your site needs some dynamic content, you can use [microservices](https://en.wikipedia.org/wiki/Microservices) to handle those requests. For example, you might use a separate service for user authentication, a shopping cart, or payment processing. This allows you to keep your static site lightweight while still providing the functionality your users need.
 
 ### An Alternate Web Model
 
-Static sites can be distributed and shared over peer-to-peer networks, which offers an alternative to the current HTTP-based web model. Beaker Browser is an experimental browser for a distributed web, one with no central server. Websites are shared across peers, which can remove the complexity of scaling and reward popularity rather than punish it. This is because the more popular a site is, the more peers it will have to share the load.
+Static sites can be distributed and shared over [peer-to-peer](https://en.wikipedia.org/wiki/Peer-to-peer) networks, which offers an alternative to the current HTTP-based web model. [Beaker Browser](https://github.com/beakerbrowser/beaker) is an experimental browser for a distributed web, one with no central server. Websites are shared across peers, which can remove the complexity of scaling and reward popularity rather than punish it. This is because the more popular a site is, the more peers it will have to share the load.
 
 ## Conclusion
 

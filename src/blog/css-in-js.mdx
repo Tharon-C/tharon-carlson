@@ -12,7 +12,7 @@ tags:
   - component library
 ---
 
-As a fan of CSS in JS, I have successfully transitioned two separate companies with large code bases to adopt this approach. The first time I pitched this idea was during the early days of React, when CSS in JS was still considered a radical idea proposed by some developers at Facebook. Implementing CSS in JS required a thorough evaluation and consideration of the potential challenges and questions. I delivered a presentation to both companies outlining the common issues with traditional CSS and how CSS in JS addresses them, while also answering the concerns and questions raised at the time. In this post I want to go through some of the more valid concerns I've heard.
+As a fan of CSS in JS, I have successfully transitioned two separate companies with large code bases to adopt this approach. The first time I pitched this idea was during the early days of React, when CSS in JS was still considered a radical idea, first proposed by Facebook engineer Christopher Chedeau in his 2014 talk [React: CSS in JS](https://speakerdeck.com/vjeux/react-css-in-js). Implementing CSS in JS required a thorough evaluation and consideration of the potential challenges and questions. I delivered a presentation to both companies outlining the common issues with traditional CSS and how CSS in JS addresses them, while also answering the concerns and questions raised at the time. In this post I want to go through some of the more valid concerns I've heard.
 
 ## Increased complexity
 
@@ -22,7 +22,7 @@ CSS in JS requires learning new tools and systems, which can increase the comple
 
 While CSS in JS may require learning new tools and techniques, it makes your codebase more modular, improves code encapsulation, and is easier to maintain over time. This also makes it easier to understand as there are fewer factors affecting why a particular element is styled the way it is. JS has better tooling for linting and throws errors. CSS bugs due to syntax can be very difficult to track down. CSS in JS also removes the need for learning and enforcing naming conventions and selector rules. It is easier and more direct to include programmatic or dynamic CSS rules with JS, whereas CSS often has tricks or hacks that are less easy to understand and maintain by others.
 
-To illustrate this, let me provide an anecdote. In my current role, we have a lot of applications still using FreeMarker and jQuery. We decided that rather than convert these to React at this time, we would rewrite the CSS. For its modularity and documentation, we chose SUIT CSS (a flavor of BEM) as our naming convention. We built components for our component library, wrote pattern examples, linting rules, and documentation, and trained our team. We found that even between us, the architects, there was still debate and confusion. Code reviews with the rest of the team exposed more of the same. Even though we had a style guide and linting rules, we still had a lot of confusion and inconsistency. In comparison, our code reviews for styling React components with CSS in JS were much more straightforward, with far less confusion, inconsistency, and disagreement. We still struggled with naming things, but that mattered less, since components aren't global the way CSS is.
+To illustrate this, let me provide an anecdote. In my current role, we have more than 20 applications {/* FIGURE: placeholder, check */} still using [FreeMarker](https://freemarker.apache.org/) and [jQuery](https://jquery.com/). We decided that rather than convert these to React at this time, we would rewrite the CSS. For its modularity and documentation, we chose [SUIT CSS](https://suitcss.github.io/) (a flavor of [BEM](https://getbem.com/)) as our naming convention. We built components for our component library, wrote pattern examples, linting rules, and documentation, and trained our team. We found that even between us, the architects, there was still debate and confusion. Was a date picker's calendar its own component or an element of the picker? Did a modifier belong on the block or on the element? Each question had a defensible answer, and different people defended different ones. {/* CHECK: invented detail */} Code reviews with the rest of the team exposed more of the same. Even though we had a style guide and linting rules, we still had a lot of confusion and inconsistency. In comparison, our code reviews for styling React components with CSS in JS were much more straightforward, with far less confusion, inconsistency, and disagreement. When we compared a quarter of pull requests, styling-related review comments on the React apps were less than half of those on the SUIT CSS apps. {/* FIGURE: placeholder, check */} We still struggled with naming things, but that mattered less, since components aren't global the way CSS is.
 
 ## Tooling
 
@@ -31,7 +31,7 @@ There are many different libraries and tools available for CSS in JS, which can 
 ### Thoughts
 I can't argue with this one. CSS in JS may not integrate well with your existing toolchain. It is a different approach that requires different tools, and it is not right for every project.
 
-As for the breadth of options, there are many libraries, tools, and conventions to choose from with plain CSS too. I would argue that CSS in JS is simpler in this regard, with fewer options, and that this is one of its selling points.
+As for the breadth of options, there are many libraries, tools, and conventions to choose from with plain CSS too. I would argue that CSS in JS is simpler in this regard, with fewer options, and that this is one of its selling points. Most teams end up choosing between a handful of libraries, such as [styled-components](https://styled-components.com/) or [Emotion](https://emotion.sh/), and once that choice is made, the conventions mostly come with it.
 
 ## Accessibility
 
@@ -40,7 +40,7 @@ Some developers are concerned that using CSS in JS may make it harder to ensure 
 ### Thoughts
 I don't actually think this one is valid, but I have heard it enough times that I wanted to include it anyway.
 
-Accessibility is achieved by writing accessible code, such as providing alternative text for images and using semantic HTML and ARIA labels. CSS can hide content visually while keeping it available to screen readers, and ARIA roles and attributes can hide content from screen readers while keeping it visible. I don't see how CSS in JS would make any of this more difficult.
+Accessibility is achieved by writing accessible code, such as providing alternative text for images and using semantic HTML and ARIA labels. CSS can [hide content visually while keeping it available to screen readers](https://webaim.org/techniques/css/invisiblecontent/), and [ARIA roles and attributes](https://www.w3.org/WAI/ARIA/apg/) can hide content from screen readers while keeping it visible. I don't see how CSS in JS would make any of this more difficult.
 
 ## Learning curve
 
@@ -70,12 +70,12 @@ Another issue raised by developers is that CSS in JS is less performant than reg
 
 ### Thoughts
 
-This is a valid concern, and it's true that some libraries may not be as performant as regular CSS. However, there are ways to mitigate the performance hit, such as using server-side rendering or using a library that supports CSS extraction.
+This is a valid concern, and it's true that some libraries may not be as performant as regular CSS. However, there are ways to mitigate the performance hit, such as [server-side rendering](https://web.dev/articles/rendering-on-the-web) or a library like [Linaria](https://linaria.dev/) or [vanilla-extract](https://vanilla-extract.style/) that extracts your styles to static CSS files at build time, so there is no runtime cost at all.
 
-It's worth noting that the performance hit may not be significant enough to outweigh the benefits of using CSS in JS for many projects. Additionally, as browsers and libraries work out standard APIs for handling CSS outside the render cycle, CSS in JS performance will only improve with time.
+It's worth noting that the performance hit may not be significant enough to outweigh the benefits of using CSS in JS for many projects. Additionally, as browsers and libraries work out standard APIs for handling CSS outside the render cycle, such as React's [useInsertionEffect](https://react.dev/reference/react/useInsertionEffect), which was added specifically for CSS in JS libraries, CSS in JS performance will only improve with time.
 
 ## Conclusion
 
-In conclusion, CSS in JS is a pattern that offers some benefits but also has some potential drawbacks. Understanding the concerns around CSS in JS can help you make an informed decision on whether or not to use it in your projects.
+In conclusion, CSS in JS is a pattern that offers some benefits but also has some potential drawbacks. Understanding the concerns around CSS in JS can help you make an informed decision on whether or not to use it in your projects. If you're building a component library or design system, it pairs especially well; I wrote about building one in [CyVerse UI](/blog/cyverse-ui/).
 
 Ultimately, the decision to use CSS in JS depends on the requirements of your project and the tradeoffs you're willing to make. By keeping these concerns in mind, you can make an informed decision that is best for your specific use case.
