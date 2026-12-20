@@ -3,7 +3,8 @@ import styled, { ThemeProvider, createGlobalStyle } from 'styled-components'
 import { color } from 'styled-system'
 import type { ColorProps } from 'styled-system'
 import Header from '../components/Header'
-import theme from '../theme'
+import theme, { textStyles } from '../theme'
+import '@fontsource-variable/inter'
 
 const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
   /* The page's own background, so it fills the notch, the home bar and overscroll on an iPhone.
@@ -17,26 +18,32 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
     }
     margin: 0;
     line-height: 1;
-    img {
-      width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6, h7, h8, p {
-      font-size: 1em;
-      margin-block-start: 0;
-      margin-block-end: 0;
-      margin-inline-start: 0;
-      margin-inline-end: 0;
-    }
-    a {
-      text-decoration: none;
-      display: inline-block;
-    }
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Resets with no specificity, so any other style overrides them. Kept at the top level:
+     nested under body, a selector that starts with a colon would attach to body itself. */
+  :where(img) {
+    width: 100%;
+  }
+  :where(h1, h2, h3, h4, h5, h6, p) {
+    font-size: 1em;
+    margin-block-start: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+  }
+  :where(a) {
+    text-decoration: none;
+    display: inline-block;
   }
   body, button, input, textarea {
-    font-family: BlinkMacSystemFont,-apple-system,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-family: ${({ theme }) => theme.fonts.body};
   }
-  .Content {
-    line-height: 1.7;
+  /* Markdown in posts and on the About page. :where() makes these as weak as a single element,
+     so a Text component (PageTitle, MetaText, ...) inside .Content keeps its own style. */
+  :where(.Content) {
+    ${textStyles.text}
     /* Links in posts: primary color, with a light orange bottom border as the underline.
        Inline, so a link that wraps keeps its border on every line. */
     a {
@@ -58,25 +65,45 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
       border-radius: 2px;
     }
     p {
-      font-size: 18px;
+      ${textStyles.text}
       margin-bottom: 32px;
       max-width: 600px;
     }
     h1 {
-      font-size: 32px;
+      ${textStyles.pageTitle}
       margin-bottom: 24px;
       max-width: 700px;
     }
-
     h2 {
-      font-size: 24px;
+      ${textStyles.sectionTitle}
       margin-bottom: 24px;
       max-width: 700px;
     }
-
     h3 {
-      font-size: 18px;
-      margin-bottom: 24px;
+      ${textStyles.sectionSubtitle}
+      margin-bottom: 16px;
+      max-width: 700px;
+    }
+    strong, b {
+      font-weight: ${textStyles.boldText.fontWeight};
+    }
+
+    /* Lists read like paragraphs: same size, width, and spacing. */
+    ul, ol {
+      ${textStyles.text}
+      max-width: 600px;
+      margin: 0 0 32px;
+      padding-left: 24px;
+    }
+    li + li,
+    li > ul,
+    li > ol {
+      margin-top: 8px;
+    }
+    li > ul,
+    li > ol {
+      margin-bottom: 0;
+      font-size: inherit;
     }
 
     /* Images keep their own size, up to the text column. */
@@ -89,14 +116,13 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
     }
 
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.875em;
+      ${textStyles.code}
       background: ${({ theme }) => theme.colors.grey1};
       border-radius: 4px;
       padding: 0.15em 0.35em;
     }
     pre {
-      max-width: 700px;
+      max-width: 600px;
       overflow-x: auto;
       background: ${({ theme }) => theme.colors.grey1};
       border-radius: 8px;
@@ -132,9 +158,12 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
     }
 
     table {
+      ${textStyles.smallText}
       border-collapse: collapse;
       margin-bottom: 32px;
-      font-size: 16px;
+    }
+    th {
+      font-weight: ${textStyles.boldText.fontWeight};
     }
     th, td {
       border-bottom: 1px solid ${({ theme }) => theme.colors.grey3};

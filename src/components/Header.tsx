@@ -8,6 +8,7 @@ import styled from 'styled-components'
 import { space, layout } from 'styled-system'
 import type { SpaceProps, LayoutProps } from 'styled-system'
 import css from '@styled-system/css'
+import { gutter } from '../theme'
 
 const Identity = styled(Link)`
   display: flex;
@@ -28,6 +29,8 @@ const NavLink = styled(Link)<LayoutProps>`
   padding: 16px;
   height: 50px;
   color: black;
+  ${({ theme }) => theme.textStyles.smallText}
+  line-height: 18px;
   /* Pill shaped, like the article cards' buttons. */
   border-radius: 9999px;
   &:hover {
@@ -50,15 +53,15 @@ type Props = {
 }
 
 const Header = ({ isLanding = false }: Props) => (
-  <Nav px={[1, 1, 3]} py={[0, 2]}>
+  <Nav px={gutter} py={[0, 2]}>
     <Flex justifyContent="space-between">
     <Identity to='/'>
       <Logo mr={2} size={['50px', '50px', (isLanding ? '100px' : '75px')]} />
       <div>
-        <Text as="h1" fontSize={[ 3, 3, (isLanding ? 6 : 5)] }>
+        <Text as="h1" textStyle="pageTitle" fontSize={[ 3, 3, (isLanding ? 6 : 5)] }>
           Tharon Carlson
         </Text>
-        <Text as="p" fontSize={[1, 1, (isLanding ? 3 : 2) ]}>
+        <Text as="p" textStyle="smallText" lineHeight="heading" fontSize={[1, 1, (isLanding ? 3 : 2) ]}>
           Front End Developer / UI Designer
         </Text>
       </div>

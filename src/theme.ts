@@ -58,6 +58,10 @@ export const space = [
   baseUnit * 32
 ]
 
+// The gutter: the space between columns and between the page's content and its edges.
+// 16px on phones (below 40em), 32px from tablets up.
+export const gutter = ['16px', '16px', '32px']
+
 export const radii = [
   2,
   6,
@@ -71,33 +75,100 @@ export const strokeWidth = [
   5
 ]
 
-export const type = {
-  fontFamily: {
-    system:
-      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans"',
-    sans: '"Raleway", "Helvetica Neue", Helvetica, Arial, sans-serif',
-    sans2: '"Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif',
-    serif: 'Georgia, "Times New Roman", Times, serif',
-    mono: 'Menlo, Monaco, "Courier New", monospace'
-  },
-  fontWeight: [
-    400,
-    500,
-    600,
-    800
-  ],
-  fontSize: [
-    14,
-    16,
-    18,
-    20,
-    24,
-    34,
-    48,
-    60,
-    96
-  ]
+// ---------- Typography ----------
+// Inter, self-hosted from @fontsource-variable/inter (imported in Layout).
+
+export const fonts = {
+  body: '"Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  heading: '"Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
 }
+
+// styled-system's default scale, which fontSize={n} props on the site already use.
+export const fontSizes = [12, 14, 16, 20, 24, 32, 48, 64, 72]
+
+export const fontWeights = {
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+}
+
+export const lineHeights = {
+  tight: 1.25,
+  heading: 1.35,
+  body: 1.7,
+}
+
+// The type stack. Every piece of text on the site uses one of these, through the Text
+// components (PageTitle, SectionTitle, ...) or the .Content styles for markdown.
+export const textStyles = {
+  // A page or post title.
+  pageTitle: {
+    fontFamily: fonts.heading,
+    fontSize: '32px',
+    fontWeight: fontWeights.semibold,
+    lineHeight: lineHeights.tight,
+    letterSpacing: '-0.01em',
+  },
+  // The line under a page title.
+  pageSubtitle: {
+    fontFamily: fonts.heading,
+    fontSize: '20px',
+    fontWeight: fontWeights.regular,
+    lineHeight: lineHeights.heading,
+    color: colors.grey8,
+  },
+  // A section heading in a post (markdown ##), and an article's title in a list.
+  sectionTitle: {
+    fontFamily: fonts.heading,
+    fontSize: '24px',
+    fontWeight: fontWeights.semibold,
+    lineHeight: lineHeights.heading,
+    letterSpacing: '-0.005em',
+  },
+  // A sub-section heading (markdown ###).
+  sectionSubtitle: {
+    fontFamily: fonts.heading,
+    fontSize: '20px',
+    fontWeight: fontWeights.semibold,
+    lineHeight: lineHeights.heading,
+  },
+  // Body copy.
+  text: {
+    fontFamily: fonts.body,
+    fontSize: '18px',
+    fontWeight: fontWeights.regular,
+    lineHeight: lineHeights.body,
+  },
+  // Emphasis inside body copy (markdown **bold**).
+  boldText: {
+    fontFamily: fonts.body,
+    fontSize: '18px',
+    fontWeight: fontWeights.semibold,
+    lineHeight: lineHeights.body,
+  },
+  // Secondary text: navigation, labels, captions.
+  smallText: {
+    fontFamily: fonts.body,
+    fontSize: '16px',
+    fontWeight: fontWeights.regular,
+    lineHeight: 1.5,
+  },
+  // Dates and other details about a post.
+  metaText: {
+    fontFamily: fonts.body,
+    fontSize: '16px',
+    fontWeight: fontWeights.regular,
+    lineHeight: 1.5,
+    color: colors.grey7,
+  },
+  code: {
+    fontFamily: fonts.mono,
+    fontSize: '0.875em',
+  },
+}
+
+export type TextStyle = keyof typeof textStyles
 
 export const breakPoints = {
   small: 480,
@@ -108,10 +179,15 @@ export const breakPoints = {
 export const base = {
   baseUnit,
   space,
+  gutter,
   colors,
   radii,
   strokeWidth,
-  ...type,
+  fonts,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  textStyles,
   breakPoints
 }
 

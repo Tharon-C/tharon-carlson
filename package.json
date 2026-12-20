@@ -18,6 +18,7 @@
     "sync-posts:watch": "node scripts/sync-vault.mjs --watch"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
     "@mdx-js/react": "^2.3.0",
     "@styled-system/css": "^5.1.5",
     "babel-plugin-styled-components": "^2.1.1",
