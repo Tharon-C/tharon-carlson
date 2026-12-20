@@ -1,11 +1,12 @@
 import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
 import { graphql } from 'gatsby'
-import Text from '../../components/Text'
+import ArticleHeader from '../../components/ArticleHeader'
 import Main from '../../components/Main'
 import Layout from '../../components/Layout'
 import Banner from '../../components/Banner'
 import Seo from "../../components/Seo"
+import MarginSupplies from '../../components/MarginSupplies'
 
 const BlogPost = ({ data, children }: PageProps<Queries.BlogPostQuery>) => {
   const frontmatter = data.mdx?.frontmatter
@@ -13,9 +14,12 @@ const BlogPost = ({ data, children }: PageProps<Queries.BlogPostQuery>) => {
     <Layout>
       <Banner />
       <Main className="Content">
-        <Text as="h1">{frontmatter?.title}</Text>
-        <Text as="h2">{frontmatter?.description}</Text>
-        <Text>{frontmatter?.date}</Text>
+        <MarginSupplies />
+        <ArticleHeader
+          title={frontmatter?.title}
+          subtitle={frontmatter?.description}
+          date={frontmatter?.date}
+        />
         {children}
       </Main>
     </Layout>
