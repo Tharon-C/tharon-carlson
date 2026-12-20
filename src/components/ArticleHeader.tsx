@@ -1,21 +1,14 @@
 import React from 'react'
 import styled from 'styled-components'
-import Text from './Text'
+import { PageTitle, PageSubtitle, MetaText } from './Text'
 
-// A post's title, subtitle and date, from its frontmatter. The headings sit close together, spaced
-// only by their line height, and the gap before the post's body is the header's own margin.
+// A post's title, subtitle and date, from its frontmatter. The title and subtitle sit close
+// together, spaced only by their line height, and the gap before the post's body is the
+// header's own margin.
 
 const Header = styled.header`
   margin-bottom: 32px;
-  /* Doubled to win over the .Content heading and paragraph margins. */
-  && h1,
-  && h2,
-  && p {
-    margin-bottom: 0;
-  }
-  && p {
-    margin-top: 12px;
-  }
+  max-width: 700px;
 `
 
 type Props = {
@@ -26,9 +19,9 @@ type Props = {
 
 const ArticleHeader = ({ title, subtitle, date }: Props) => (
   <Header>
-    <Text as="h1">{title}</Text>
-    {subtitle && <Text as="h2">{subtitle}</Text>}
-    {date && <Text>{date}</Text>}
+    <PageTitle mb="4px">{title}</PageTitle>
+    {subtitle && <PageSubtitle>{subtitle}</PageSubtitle>}
+    {date && <MetaText mt="12px">{date}</MetaText>}
   </Header>
 )
 

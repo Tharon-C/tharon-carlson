@@ -28,6 +28,8 @@ const NavLink = styled(Link)<LayoutProps>`
   padding: 16px;
   height: 50px;
   color: black;
+  ${({ theme }) => theme.textStyles.smallText}
+  line-height: 18px;
   /* Pill shaped, like the article cards' buttons. */
   border-radius: 9999px;
   &:hover {
@@ -55,10 +57,10 @@ const Header = ({ isLanding = false }: Props) => (
     <Identity to='/'>
       <Logo mr={2} size={['50px', '50px', (isLanding ? '100px' : '75px')]} />
       <div>
-        <Text as="h1" fontSize={[ 3, 3, (isLanding ? 6 : 5)] }>
+        <Text as="h1" textStyle="pageTitle" fontSize={[ 3, 3, (isLanding ? 6 : 5)] }>
           Tharon Carlson
         </Text>
-        <Text as="p" fontSize={[1, 1, (isLanding ? 3 : 2) ]}>
+        <Text as="p" textStyle="smallText" lineHeight="heading" fontSize={[1, 1, (isLanding ? 3 : 2) ]}>
           Front End Developer / UI Designer
         </Text>
       </div>
