@@ -28,6 +28,8 @@ const NavLink = styled(Link)<LayoutProps>`
   padding: 16px;
   height: 50px;
   color: black;
+  /* Pill shaped, like the article cards' buttons. */
+  border-radius: 9999px;
   &:hover {
     background: rgba(0,0,0,.05);
   }
