@@ -19,16 +19,24 @@ const bump = keyframes`
   to { transform: translateY(-0.6px); }
 `
 
-const Svg = styled.svg<{ $moving: boolean }>`
+// The drawing's width, in its own units.
+export const TRACTOR_WIDTH = 48
+const REAR_RADIUS = 9.5
+const FRONT_RADIUS = 5.5
+
+// Seconds for a wheel to turn once at `speed` (drawing units a second), so it rolls without skidding.
+const turn = (radius: number, speed: number) => (2 * Math.PI * radius) / speed
+
+const Svg = styled.svg<{ $moving: boolean, $speed: number }>`
   display: block;
   overflow: visible;
   .wheel {
     transform-box: fill-box;
     transform-origin: center;
   }
-  ${({ $moving }) => $moving && css`
-    .rear { animation: ${spin} 2.4s linear infinite; }
-    .front { animation: ${spin} 1.4s linear infinite; }
+  ${({ $moving, $speed }) => $moving && css`
+    .rear { animation: ${spin} ${turn(REAR_RADIUS, $speed)}s linear infinite; }
+    .front { animation: ${spin} ${turn(FRONT_RADIUS, $speed)}s linear infinite; }
     .body { animation: ${bump} 0.5s ease-in-out infinite alternate; }
   `}
   @media (prefers-reduced-motion: reduce) {
@@ -38,6 +46,8 @@ const Svg = styled.svg<{ $moving: boolean }>`
 
 type Props = {
   moving?: boolean
+  // How fast it drives, in the drawing's own units (it is 48 wide) a second. Sets how fast the wheels turn.
+  speed?: number
   className?: string
 }
 
@@ -52,8 +62,8 @@ const Wheel = ({ className, cx, cy, r }: { className: string, cx: number, cy: nu
   </g>
 )
 
-const Tractor = ({ moving = false, className }: Props) => (
-  <Svg $moving={moving} className={className} viewBox="0 0 48 34" aria-hidden="true">
+const Tractor = ({ moving = false, speed = 25, className }: Props) => (
+  <Svg $moving={moving} $speed={speed} className={className} viewBox={`0 0 ${TRACTOR_WIDTH} 34`} aria-hidden="true">
     <g className="body">
       {/* Exhaust */}
       <rect x="33" y="4" width="2.5" height="8" fill={metal} />
@@ -70,8 +80,8 @@ const Tractor = ({ moving = false, className }: Props) => (
       {/* The banner's flat shading */}
       <rect x="4" y="19" width="40" height="4" fill="black" fillOpacity="0.11" />
     </g>
-    <Wheel className="rear" cx={13} cy={24} r={9.5} />
-    <Wheel className="front" cx={38} cy={28.5} r={5.5} />
+    <Wheel className="rear" cx={13} cy={24} r={REAR_RADIUS} />
+    <Wheel className="front" cx={38} cy={28.5} r={FRONT_RADIUS} />
   </Svg>
 )
 
