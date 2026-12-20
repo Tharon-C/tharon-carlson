@@ -11,6 +11,10 @@ export const colors = {
   primaryLight: colorUtil(primary)
     .lighten(0.2)
     .hex(),
+  // A very light orange, for link underlines.
+  primaryPale: colorUtil(primary)
+    .mix(colorUtil("white"), 0.8)
+    .hex(),
   secondary, //purple
   secondary2: colorUtil(secondary)
     .darken(0.2)

@@ -37,6 +37,26 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
   }
   .Content {
     line-height: 1.7;
+    /* Links in posts: primary color, with a light orange bottom border as the underline.
+       Inline, so a link that wraps keeps its border on every line. */
+    a {
+      display: inline;
+      color: ${({ theme }) => theme.colors.primary};
+      border-bottom: 3px solid ${({ theme }) => theme.colors.primaryPale};
+      transition: border-color 0.15s ease-in-out;
+    }
+    a:visited {
+      color: ${({ theme }) => theme.colors.primaryDark};
+    }
+    a:hover,
+    a:focus-visible {
+      border-bottom-color: ${({ theme }) => theme.colors.primary};
+    }
+    a:focus-visible {
+      outline: 2px solid ${({ theme }) => theme.colors.primary};
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
     p {
       font-size: 18px;
       margin-bottom: 32px;
