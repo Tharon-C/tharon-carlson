@@ -13,7 +13,9 @@
     "build": "gatsby build",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync-posts": "node scripts/sync-vault.mjs",
+    "sync-posts:watch": "node scripts/sync-vault.mjs --watch"
   },
   "dependencies": {
     "@mdx-js/react": "^2.3.0",
@@ -27,6 +29,7 @@
     "gsap": "^2.1.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "remark-gfm": "^3.0.1",
     "styled-components": "^5.3.10",
     "styled-system": "^5.1.5"
   },
@@ -38,7 +41,8 @@
     "@types/styled-components": "^5.1.36",
     "@types/styled-system": "^5.1.26",
     "@types/styled-system__css": "^5.0.22",
-    "typescript": "^5.0.4"
+    "typescript": "^5.0.4",
+    "yaml": "^2.9.1"
   },
   "overrides": {
     "@lezer/lr": "1.4.13",

@@ -1,4 +1,5 @@
 import type { GatsbyConfig } from "gatsby";
+import remarkGfm from "remark-gfm";
 
 const config: GatsbyConfig = {
   siteMetadata: {
@@ -11,7 +12,13 @@ const config: GatsbyConfig = {
   graphqlTypegen: true,
   plugins: [
     "gatsby-plugin-styled-components",
-    "gatsby-plugin-mdx",
+    {
+      resolve: "gatsby-plugin-mdx",
+      options: {
+        // Tables, footnotes, strikethrough and task lists, as Obsidian writes them.
+        mdxOptions: { remarkPlugins: [remarkGfm] },
+      },
+    },
     {
       resolve: 'gatsby-source-filesystem',
       options: {

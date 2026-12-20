@@ -1,39 +1,44 @@
 ---
+# Generated from the Obsidian vault by scripts/sync-vault.mjs. Edit the article in the vault, not this file:
+# raw/blogposts/articles/Before you tear down your company's processes.md
 templateKey: blog-post
-title: Before You Tear Your Process Down for AI...
+title: Before You Tear Your Process Down for AI
 date: 2026-12-20
 slug: before-you-tear-down-your-process
-description: Why AI makes your product pipeline and the experts who run it more important than ever
+description: Why AI makes your product pipeline and the experts who run it more
+  important than ever
 featuredpost: false
 tags:
-  - work
-  - ai
   - engineering
+  - ai
+  - work
   - process
 ---
 
-This is the first of what I hope will be many articles on my thoughts and experiences building products with AI. It's a broad look at the traditional product pipeline, and at why I believe AI increases the need for it and for the talented domain experts you've cultivated. In later posts, I'll dig into how AI can play a major role within this process and across it, so we can take full advantage of this incredible technology.
+This is the first of what I hope will be many articles on my thoughts and experiences building products with AI. It's a broad look at the traditional product pipeline and the talented people you have cultivated, and why I believe AI only increases the need for them. In later posts, I'll dig into how AI can play a major role within this process and across it so we can take full advantage of this incredible technology.
 
 ## Move faster with AI
 
-AI made output even faster and cheaper. Code, designs, specs and test plans that used to take a week now take an afternoon. Nearly everyone is using it: in Google's 2025 DORA research, about [90% of technology professionals](https://blog.google/technology/developers/dora-report-2025/) said they use AI at work.
+AI made output faster and cheaper. Code, designs, specs, and test plans that used to take a week now take an afternoon. Nearly everyone is using it: in Google's 2025 DORA research, about [90% of technology professionals](https://blog.google/technology/developers/dora-report-2025/) said they use AI at work.
 
-Every company wants to turn that into a faster path to market, and it should. Just remember that customers still expect the product to work well, and in a new world of AI slop, quality, reputation and trust are more important than ever. Your talent and processes are assets that take years to develop.
+Every company, understandably, wants to turn that into a faster path to market. Just remember that customers still expect the product to work well, so in this new world of AI slop, quality, reputation, and trust are more important than ever. Your talent and processes are assets that have taken years to develop or will take you years to develop if you are just getting started.
 
-A lot of companies are rewriting their org charts and pipelines. Fewer hand-offs, fewer roles, fewer reviews. "Let AI run from idea to merged code and get out of its way." The failure of this approach is delayed by months, and it's likely a critical failure that will kill the company. Many companies bragging today about replacing their pipeline with agents are the walking dead. They just don't know it yet.
+A lot of companies are rewriting their org charts and pipelines in response to AI: fewer hand-offs, fewer roles, fewer reviews. "Let AI run from idea to merged code and get out of its way." This approach risks delayed failures not seen for months. Whether humans or LLMs write it, a codebase can rot to the point of incoherence, where agents can no longer add features or fix bugs without introducing more bugs. These delayed failures don't just exist in code; they pile up in documentation, user experiences, product backlogs, etc. Delayed failures can mount up and kill a company before anyone knows they exist. At this point, hiring back talent, rebuilding, and reinstating processes can take too long. Many companies bragging today about replacing their pipeline and staff with agents are the walking dead. They just don't know it yet.
 
 ### What the research says so far
 
 - **Speed alone hasn't paid off.** Google's 2024 DORA report found that as AI adoption rose, [delivery throughput fell an estimated 1.5% and stability fell 7.2%](https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report).
-- **Process decides the outcome.** The 2025 DORA report calls AI [an amplifier](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report): it magnifies the strengths of high-performing organizations and the dysfunctions of struggling ones. The biggest returns came from clear workflows, strong internal platforms and team alignment, not from the tools.
+- **Process decides the outcome.** The 2025 DORA report calls AI [an amplifier](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report): it magnifies the strengths of high-performing organizations and the dysfunctions of struggling ones. The biggest returns came from clear workflows, strong internal platforms, and team alignment, not from the tools.
 
 ## Understanding your current process
 
 Before you throw the baby out with the bathwater, ask what those processes were built for.
 
-The processes you may already have were designed to take advantage of fast, cheap output while keeping quality high, so you can get good products to market as quickly as possible. The problem AI has amplified is that these processes **aren't being used enough**, or aren't being used properly.
+The pipelines growing companies built weren't bureaucracy for its own sake. They answered a specific problem: lots of fast, cheap output that still has to meet a high bar. AI didn't make that problem go away. It made it bigger. And it has exposed how these processes **aren't being used enough**, or aren't being used properly.
 
-Some of the friction is intentional. We've inherited many processes and just accept them as "the way it's done." Those dusty old processes may be needed now more than ever. Maybe we need to lean into them more, modernize them and define them better. And AI can help: it can fill in the templates, check work against the standards and flag what's missing before a hand-off, so the process gets lighter without getting skipped.
+Don't tear down your processes. Look at what they're there to accomplish, and give everyone in the pipeline better tools.
+
+Some of the friction is intentional. We've inherited many processes and just accept them as "the way it's done." Those dusty old processes are needed now more than ever. Maybe we actually need to lean into them more, modernize them, and define them better. And AI can help: it can fill in the templates, check work against the standards, create tickets, and flag what's missing before a hand-off, so the process gets lighter without getting skipped.
 
 ## We've seen this before
 
@@ -63,7 +68,7 @@ The product manager talks to customers and support, decides what's worth solving
 
 **Responsible for:** a spec template (problem, user stories, acceptance criteria, out of scope), a definition of ready, a way to prioritize, and stakeholder sign-off before work starts.
 
-**AI:** drafts the spec from customer interviews, support tickets and usage data, using the team's template, and flags missing acceptance criteria and edge cases.
+**AI:** drafts the spec from customer interviews, support tickets, and usage data, using the team's template, and flags missing acceptance criteria and edge cases.
 
 **Human:** decides what's worth building, pushes back on the draft until it's right, and signs off. They also maintain the guardrails and skills that streamline the work and make the output more deterministic.
 
@@ -73,9 +78,9 @@ The designer works out the flow: where scheduling appears, what happens when no 
 
 **Responsible for:** the design system (tokens and components), accessibility standards such as [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/), design critique, usability testing, and a hand-off spec that covers every state.
 
-**AI:** generates flow variations from the design system's components, fills in the empty, loading and error states, and checks contrast and accessibility.
+**AI:** generates flow variations from the design system's components, fills in the empty, loading, and error states, and checks contrast and accessibility.
 
-**Human:** provides direction, novel inspiration and insight, then chooses, refines and signs off. They also maintain the guardrails and skills that streamline the work and make the output more deterministic.
+**Human:** provides direction, novel inspiration and insight, then chooses, refines, and signs off. They also maintain the guardrails and skills that streamline the work and make the output more deterministic.
 
 ### Engineering: the right shape, reviewed
 
@@ -99,13 +104,13 @@ QA tests the acceptance criteria, then hunts for what nobody wrote down: time zo
 
 ### Each role adds what only it sees
 
-As domain experts, each role catches problems only it would spot. It also adds ideas only it would think of. When Microsoft researchers studied code review, they found it was [less about finding defects than expected](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/), and just as much about knowledge transfer, team awareness and better alternative solutions (Bacchelli and Bird, 2013).
+As domain experts, each role catches problems only it would spot. It also adds ideas only it would think of. When Microsoft researchers studied code review, they found it was [less about finding defects than expected](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/), and just as much about knowledge transfer, team awareness, and better alternative solutions (Bacchelli and Bird, 2013).
 
 The AI loop is the same at every stage. AI produces inside guardrails the expert maintains, the expert iterates until the work meets their standard, and the expert signs off.
 
 ## How a sprint organizes the work
 
-- **Refinement:** product, design and engineering question upcoming work while changing it is still cheap.
+- **Refinement:** product, design, and engineering question upcoming work while changing it is still cheap.
 - **Planning:** the team commits only to work that's ready: clear acceptance criteria, approved designs, no blocking questions.
 - **The sprint:** work moves stage to stage, and every hand-off is a signed-off deliverable.
 - **Definition of done:** the [Scrum Guide](https://scrumguides.org/scrum-guide.html) calls it a formal description of the quality the work must meet. "Done" means the same thing on every ticket and every team.
@@ -123,7 +128,7 @@ When a lead signs off, there's accountability. Everyone knows what they own and 
 
 ### Friction is how you scale out
 
-That friction is also what lets a company scale horizontally. Each stage has a clear deliverable and a written standard: specs, design systems, coding guidelines, a definition of done. So you can add designers, engineers and QA without the leads touching everything. A new hire produces work that fits because the right answer is spelled out.
+That friction is also what lets a company scale horizontally. Each stage has a clear deliverable and a written standard: specs, design systems, coding guidelines, a definition of done. So you can add designers, engineers, and QA without the leads touching everything. A new hire produces work that fits because the right answer is spelled out.
 
 Take the friction away and you don't get a faster company. You get the five-person startup's process running at five hundred people's volume.
 
@@ -143,12 +148,6 @@ AI is an army of new hires that arrives overnight, never gets tired, and has non
   - The *Financial Times* reported that Amazon's Kiro coding agent [contributed to a 13-hour AWS outage](https://www.pcgamer.com/software/ai/reports-claim-an-aws-outage-last-year-was-caused-by-an-ai-coding-tool-deciding-to-delete-and-recreate-the-environment-from-scratch-while-amazon-says-misconfigured-access-controls-were-to-blame/) in December 2025 by deciding to delete and recreate an environment. Amazon disputes this and blames misconfigured access controls.
 
 So the answer isn't to throw out the pipeline. Keep what it was for, and update the tools.
-
-## Change the tools, keep the reasons
-
-The pipelines growing companies built weren't bureaucracy for its own sake. They answered a specific problem: lots of fast, cheap output that still has to meet a high bar. AI didn't make that problem go away. It made it bigger.
-
-Before you tear down your processes, look at what they're there to accomplish. Keep that, and give everyone in the pipeline better tools.
 
 ## Sources
 
