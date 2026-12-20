@@ -13,8 +13,8 @@ import Tractor, { TRACTOR_WIDTH } from './graphics/Tractor'
 // The picture repeats every half of its width (800 of 1600), so sliding it along by one repeat loops
 // without a jump. The sky is only as tall as the clouds should reach; the landscape covers the rest.
 const CLOUDS_WIDTH = 1600
-// Half the home page's 16px a second.
-const CLOUDS_SPEED = 8
+// 6px a second, well under the home page's 16.
+const CLOUDS_SPEED = 6
 
 const drift = (repeat: number) => keyframes`
   from { transform: translateX(0); }
@@ -117,10 +117,10 @@ const PastureTractor = styled(Tractor)<{ $width: number }>`
 `
 
 // The trees and mountains on the right start at x 839 of 1317 on desktop and 282 of 376 on mobile.
-// Desktop drives about 16px a second on a 1317px screen; mobile goes a bigger share of its
+// Desktop drives about 12px a second on a 1317px screen; mobile goes a bigger share of its
 // narrower picture each second, so it doesn't crawl.
-const desktop: Drive = { horizon: 60.75, parked: 59, tractorWidth: 4.5, speed: 1.2 }
-const mobile: Drive = { horizon: 48.05, parked: 70, tractorWidth: 4.5, speed: 2.6 }
+const desktop: Drive = { horizon: 60.75, parked: 59, tractorWidth: 4.5, speed: 0.9 }
+const mobile: Drive = { horizon: 48.05, parked: 70, tractorWidth: 4.5, speed: 2 }
 
 const DrivingTractor = ({ drive }: { drive: Drive }) => (
   <Track $drive={drive}>
