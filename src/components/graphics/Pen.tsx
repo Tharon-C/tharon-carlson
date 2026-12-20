@@ -17,11 +17,11 @@ const Pen = ({ className }: { className?: string }) => (
     {/* Barrel */}
     <rect x="146" y="0" width="362" height="36" rx="3" fill={body} />
     {/* Cap, a touch wider than the barrel, with a ring where it meets it */}
-    <rect x="10" y="-2.5" width="140" height="41" rx="4" fill={cap} />
+    <rect x="18" y="-2.5" width="132" height="41" fill={cap} />
     <rect x="146" y="-2.5" width="4" height="41" fill="black" fillOpacity="0.08" />
-    {/* Chrome end of the cap */}
-    <rect x="0" y="-1" width="18" height="38" fill={chrome} />
-    <rect x="0" y="4" width="18" height="6" fill="white" fillOpacity="0.6" />
+    {/* Chrome end of the cap, the cap's full width, butted against its end */}
+    <rect x="0" y="-2.5" width="18" height="41" fill={chrome} />
+    <rect x="0" y="3" width="18" height="6" fill="white" fillOpacity="0.6" />
     {/* Shaded side of the whole pen */}
     <rect x="0" y="25.5" width="500" height="13" fill="black" fillOpacity="0.11" />
     {/* Chrome clip, seen from above, running down the middle of the cap */}
