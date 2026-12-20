@@ -20,8 +20,8 @@ const Pen = ({ className }: { className?: string }) => (
     <rect x="10" y="-2.5" width="140" height="41" rx="4" fill={cap} />
     <rect x="146" y="-2.5" width="4" height="41" fill="black" fillOpacity="0.08" />
     {/* Chrome end of the cap */}
-    <rect x="0" y="-1" width="18" height="38" rx="5" fill={chrome} />
-    <rect x="2" y="4" width="14" height="6" rx="3" fill="white" fillOpacity="0.6" />
+    <rect x="0" y="-1" width="18" height="38" fill={chrome} />
+    <rect x="0" y="4" width="18" height="6" fill="white" fillOpacity="0.6" />
     {/* Shaded side of the whole pen */}
     <rect x="0" y="25.5" width="500" height="13" fill="black" fillOpacity="0.11" />
     {/* Chrome clip, seen from above, running down the middle of the cap */}
