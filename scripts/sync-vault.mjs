@@ -108,41 +108,27 @@ const imageSize = (options = '') => {
   return size ? { width: size[1], height: size[2] } : undefined
 }
 
-// The article's # heading: the title as it reads in Obsidian, so the site uses it over the
-// frontmatter title. The heading is the first line of the body that isn't blank.
-const heading = (article) => {
-  const first = article.body.replace(/\r\n/g, '\n').split('\n').find((line) => line.trim())
-  return first?.match(/^#\s+(.+?)\s*#*\s*$/)?.[1]
-}
-
 const convert = (article, ctx) => {
+  // The body is rendered as Obsidian reads it; the title comes from the frontmatter.
   const lines = article.body.replace(/\r\n/g, '\n').split('\n')
-
-  // The # title becomes the post's title (see heading) and the series line is for the vault.
-  let start = 0
-  while (start < lines.length && !lines[start].trim()) start++
-  if (/^#\s/.test(lines[start] ?? '')) start++
-  while (start < lines.length && !lines[start].trim()) start++
-  if (/^\*Series piece/.test(lines[start] ?? '')) start++
 
   // Split into fenced code, passed through as written, and text to convert.
   const blocks = []
   let text = []
   let fence = null
-  let skipping = false
   const flush = () => {
     if (text.length) blocks.push({ code: false, value: text.join('\n') })
     text = []
   }
-  for (const line of lines.slice(start)) {
+  for (const line of lines) {
     if (fence) {
       blocks.at(-1).value += '\n' + line
       if (new RegExp(`^\\s*${fence[0]}{${fence.length},}\\s*$`).test(line)) fence = null
       continue
     }
-    // ## To do is the article's working list; it ends at the next ## heading.
-    if (/^##\s/.test(line)) skipping = /^##\s+To do\s*$/i.test(line)
-    if (skipping) continue
+    // The site shows the title above the body, so a # heading would be a second title.
+    if (/^#\s/.test(line)) ctx.warn(article, `has a # heading, "${line.replace(/^#\s+/, '')}", which shows as a second title; the title comes from the frontmatter`)
+    if (/^##\s+To do\s*$/i.test(line)) ctx.warn(article, `still has a ## To do section, which shows on the site`)
     const open = line.match(/^\s*(`{3,}|~{3,})/)
     if (open) {
       flush()
@@ -261,7 +247,7 @@ const sync = () => {
   const problems = []
   const slugs = new Map()
   for (const article of publishable) {
-    const missing = REQUIRED.filter((key) => !article.data[key] && !(key === 'title' && heading(article)))
+    const missing = REQUIRED.filter((key) => !article.data[key])
     if (missing.length) problems.push(`${article.name}: add ${missing.join(', ')} to the frontmatter`)
     const slug = article.data.slug
     if (slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) problems.push(`${article.name}: slug "${slug}" should be lowercase words joined by hyphens`)
@@ -286,12 +272,10 @@ const sync = () => {
   for (const article of publishable) {
     const { data } = article
     ctx.slug = data.slug
-    const title = heading(article) ?? data.title
-    if (data.title && title !== data.title) ctx.warn(article, `the # heading "${title}" is the title; the frontmatter title "${data.title}" is out of date`)
     const tags = [].concat(data.tags ?? []).filter((tag) => !PIPELINE_TAGS.has(tag))
     const frontmatter = {
       templateKey: 'blog-post',
-      title,
+      title: data.title,
       date: String(data.published),
       slug: data.slug,
       description: data.description,
