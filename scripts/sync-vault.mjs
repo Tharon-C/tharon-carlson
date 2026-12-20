@@ -108,10 +108,17 @@ const imageSize = (options = '') => {
   return size ? { width: size[1], height: size[2] } : undefined
 }
 
+// The article's # heading: the title as it reads in Obsidian, so the site uses it over the
+// frontmatter title. The heading is the first line of the body that isn't blank.
+const heading = (article) => {
+  const first = article.body.replace(/\r\n/g, '\n').split('\n').find((line) => line.trim())
+  return first?.match(/^#\s+(.+?)\s*#*\s*$/)?.[1]
+}
+
 const convert = (article, ctx) => {
   const lines = article.body.replace(/\r\n/g, '\n').split('\n')
 
-  // The # title and the series line are for the vault; the site shows the frontmatter title.
+  // The # title becomes the post's title (see heading) and the series line is for the vault.
   let start = 0
   while (start < lines.length && !lines[start].trim()) start++
   if (/^#\s/.test(lines[start] ?? '')) start++
@@ -254,7 +261,7 @@ const sync = () => {
   const problems = []
   const slugs = new Map()
   for (const article of publishable) {
-    const missing = REQUIRED.filter((key) => !article.data[key])
+    const missing = REQUIRED.filter((key) => !article.data[key] && !(key === 'title' && heading(article)))
     if (missing.length) problems.push(`${article.name}: add ${missing.join(', ')} to the frontmatter`)
     const slug = article.data.slug
     if (slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) problems.push(`${article.name}: slug "${slug}" should be lowercase words joined by hyphens`)
@@ -279,10 +286,12 @@ const sync = () => {
   for (const article of publishable) {
     const { data } = article
     ctx.slug = data.slug
+    const title = heading(article) ?? data.title
+    if (data.title && title !== data.title) ctx.warn(article, `the # heading "${title}" is the title; the frontmatter title "${data.title}" is out of date`)
     const tags = [].concat(data.tags ?? []).filter((tag) => !PIPELINE_TAGS.has(tag))
     const frontmatter = {
       templateKey: 'blog-post',
-      title: data.title,
+      title,
       date: String(data.published),
       slug: data.slug,
       description: data.description,
