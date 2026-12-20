@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { TimelineMax } from 'gsap/all';
+import { TimelineMax } from './gsap';
 
 type Props = {
   width?: string

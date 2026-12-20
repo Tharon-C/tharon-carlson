@@ -1,11 +1,22 @@
 import React from 'react';
-import { TimelineMax } from 'gsap/all';
+import { TimelineMax } from './gsap';
 
 type Props = {
   width?: string
   x?: string
   y?: string
 }
+
+// A brown beer bottle, standing open on the bench beside him: a straight body, round shoulders,
+// a short neck that narrows to a deep lip at the top, and a tall tan label on the body.
+const Bottle = () => (
+  <g>
+    <path style={{"fill":"#5a3010"}} d="M708,543V478Q708,456,718,447L723,408H737L742,447Q752,456,752,478V543Z"/>
+    <path style={{"fill":"#5a3010"}} d="M721.5,398Q721.5,395,724,395H736Q738.5,395,738.5,398V405L737,412H723L721.5,405Z"/>
+    <rect style={{"fill":"#b89a63"}} height="52" width="44" x="708" y="481"/>
+    <rect style={{"fill":"#ffffff","opacity":"0.18"}} height="60" width="5" rx="2.5" x="714" y="470"/>
+  </g>
+)
 
 class Dude extends React.Component<Props> {
   // The SVG groups the animations drive.
@@ -51,6 +62,7 @@ class Dude extends React.Component<Props> {
     .to(this.head, 5, { rotation: 0 })
     .to(this.head, 2, { rotation: 3 })
     .yoyo(true);
+
   }
   componentWillUnmount() {
     this.LeftArmTL?.kill()
@@ -66,6 +78,7 @@ class Dude extends React.Component<Props> {
         x={ this.props.x }
       >
         <rect height="31.6" style={{"fill":"#b77e34"}} width="1000" y="542.97"/>
+        <Bottle />
         <path style={{"fill":"#c96728"}} d="M533,468.76H369.91c-8.53,0-15.51-7.74-15.51-17.2L318.28,203.68c0-9.46,7-17.2,15.51-17.2L533,188.15c8.53,0,15.51,7.74,15.51,17.2V451.56C548.53,461,541.55,468.76,533,468.76Z"/>
         <rect height="82.76" style={{"fill":"#6a84a3"}} width="193.98" rx="18.06" ry="18.06" x="337.86" y="460.21"/>
         <path ref={ arm => this.armUR = arm } style={{"fill":"#c96728"}} d="M621.74,408.1l-15.36,6.43c-9.22,3.86-19.47-.42-22.78-9.52L519.3,228.34c-3.31-9.1,1.52-19.7,10.74-23.56l15.36-6.43c9.22-3.86,19.47.42,22.78,9.52l64.3,176.67C635.8,393.63,631,404.24,621.74,408.1Z"/>

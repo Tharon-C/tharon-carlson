@@ -1,6 +1,5 @@
-import React, { Component } from 'react';
-import styled from 'styled-components';
-import { TimelineMax, Power0 } from "gsap";
+import React from 'react';
+import styled, { keyframes } from 'styled-components';
 import clouds from '../../images/Clouds.svg';
 
 const Wrapper = styled.div({
@@ -8,9 +7,23 @@ const Wrapper = styled.div({
     width: '100%'
 });
 
-const CloudImg = styled.img({
-  width: '200%'
-});
+// The picture is twice the wrapper's width and repeats every half of it, so sliding it right by
+// half its own width brings it back to where it started, and the loop has no seam. Percentages are
+// of the picture itself, so it stays seamless at any width, with nothing to measure.
+const drift = keyframes`
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+`
+
+const CloudImg = styled.img`
+  display: block;
+  width: 200%;
+  max-width: none;
+  animation: ${drift} 50s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`
 
 const Overlay = styled.div`
   background: linear-gradient(to right, rgba(209,242,254,1) 0%,rgba(209,242,254,0) 20%,rgba(209,242,254,0) 85%,rgba(209,242,254,1) 100%);
@@ -25,32 +38,11 @@ type Props = {
   className?: string
 }
 
-class Clouds extends Component<Props> {
-  // The DOM nodes the animation drives.
-  clouds: HTMLImageElement | null = null
-  wrapper: HTMLDivElement | null = null
-  tween: TimelineMax | null = null
-
-  componentDidMount() {
-    const width = this.wrapper?.offsetWidth ?? 0
-    this.tween = new TimelineMax({repeat: -1})
-    .fromTo(
-      this.clouds, 50,
-      { x: - width, ease: Power0.easeNone },
-      { x: 0, ease: Power0.easeNone })
-    .play()
-  }
-  componentWillUnmount() {
-    this.tween?.kill()
-  }
-  render() {
-    return (
-      <Wrapper {...this.props} ref={wrapper => { this.wrapper = wrapper }}>
-        <CloudImg ref={clouds => { this.clouds = clouds }} src={clouds} alt="" />
-        <Overlay />
-      </Wrapper>
-    )
-  }
-}
+const Clouds = (props: Props) => (
+  <Wrapper {...props}>
+    <CloudImg src={clouds} alt="" />
+    <Overlay />
+  </Wrapper>
+)
 
 export default Clouds
