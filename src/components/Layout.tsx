@@ -65,11 +65,13 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
     h1 {
       font-size: 32px;
       margin-bottom: 24px;
+      max-width: 700px;
     }
 
     h2 {
       font-size: 24px;
       margin-bottom: 24px;
+      max-width: 700px;
     }
 
     h3 {
