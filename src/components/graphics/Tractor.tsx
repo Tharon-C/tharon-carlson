@@ -1,13 +1,13 @@
 import React from 'react'
 import styled, { css, keyframes } from 'styled-components'
 
-// A small red tractor, facing right (flip it with scaleX(-1) to face left). The wheels turn and the body bumps along while `moving` is set;
-// moving it across the page is up to the parent.
+// A small red tractor towing a harrow, facing right (flip it with scaleX(-1) to face left).
+// The wheels turn and the body bumps along while `moving` is set; moving it across the page is up to the parent.
 
 const red = '#d6332b'
 const redDark = '#b0221c'
 const tire = '#212121'
-const hub = '#FFBE00'
+const rim = '#FAFAFA'
 const metal = '#424242'
 const glass = '#d1f2fe'
 
@@ -19,8 +19,10 @@ const bump = keyframes`
   to { transform: translateY(-0.6px); }
 `
 
-// The drawing's width, in its own units.
-export const TRACTOR_WIDTH = 48
+// The drawing's width, in its own units, harrow included. The tractor runs from 0 to 48;
+// the harrow hangs off the back, to the left of 0.
+export const TRACTOR_WIDTH = 62
+const VIEW_LEFT = -14
 const REAR_RADIUS = 9.5
 const FRONT_RADIUS = 5.5
 
@@ -46,7 +48,7 @@ const Svg = styled.svg<{ $moving: boolean, $speed: number }>`
 
 type Props = {
   moving?: boolean
-  // How fast it drives, in the drawing's own units (it is 48 wide) a second. Sets how fast the wheels turn.
+  // How fast it drives, in the drawing's own units (it is TRACTOR_WIDTH wide) a second. Sets how fast the wheels turn.
   speed?: number
   className?: string
 }
@@ -54,7 +56,7 @@ type Props = {
 const Wheel = ({ className, cx, cy, r }: { className: string, cx: number, cy: number, r: number }) => (
   <g className={`wheel ${className}`}>
     <circle cx={cx} cy={cy} r={r} fill={tire} />
-    <circle cx={cx} cy={cy} r={r * 0.45} fill={hub} />
+    <circle cx={cx} cy={cy} r={r * 0.45} fill={rim} />
     <circle cx={cx} cy={cy} r={r * 0.13} fill={metal} />
     {/* Bolts, so the turning shows. */}
     <circle cx={cx} cy={cy - r * 0.3} r={r * 0.08} fill={metal} />
@@ -63,7 +65,16 @@ const Wheel = ({ className, cx, cy, r }: { className: string, cx: number, cy: nu
 )
 
 const Tractor = ({ moving = false, speed = 25, className }: Props) => (
-  <Svg $moving={moving} $speed={speed} className={className} viewBox={`0 0 ${TRACTOR_WIDTH} 34`} aria-hidden="true">
+  <Svg $moving={moving} $speed={speed} className={className} viewBox={`${VIEW_LEFT} 0 ${TRACTOR_WIDTH} 34`} aria-hidden="true">
+    {/* The harrow: a drawbar to the hitch, a frame, and three tines raking the ground. */}
+    <g>
+      <rect x="-5" y="21.5" width="10" height="1.5" fill={metal} />
+      <rect x="-13" y="18.5" width="9" height="4" rx="0.8" fill={red} />
+      <rect x="-13" y="20.5" width="9" height="2" fill="black" fillOpacity="0.11" />
+      {[-12, -9, -6].map(x => (
+        <path key={x} d={`M${x} 22.5 h1.4 l-0.5 10.9 h-1.6 z`} fill={metal} />
+      ))}
+    </g>
     <g className="body">
       {/* Exhaust */}
       <rect x="33" y="4" width="2.5" height="8" fill={metal} />

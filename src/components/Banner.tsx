@@ -3,7 +3,8 @@ import { layout } from 'styled-system'
 import type { LayoutProps } from 'styled-system'
 import banner from '../images/banner.svg'
 import mobileBanner from '../images/mobile-banner.svg'
-import clouds from '../images/Clouds.svg'
+// The home page's clouds without their bottom row, which would crowd the mountains.
+import clouds from '../images/banner-clouds.svg'
 import styled, { css, keyframes } from 'styled-components'
 import Box from './Box'
 import Tractor, { TRACTOR_WIDTH } from './graphics/Tractor'
@@ -12,8 +13,8 @@ import Tractor, { TRACTOR_WIDTH } from './graphics/Tractor'
 // The picture repeats every half of its width (800 of 1600), so sliding it along by one repeat loops
 // without a jump. The sky is only as tall as the clouds should reach; the landscape covers the rest.
 const CLOUDS_WIDTH = 1600
-// The same 16px a second as on the home page.
-const CLOUDS_SPEED = 16
+// Half the home page's 16px a second.
+const CLOUDS_SPEED = 8
 
 const drift = (repeat: number) => keyframes`
   from { transform: translateX(0); }
@@ -85,36 +86,28 @@ const move = (from: number, to: number) => keyframes`
 type Drive = {
   // Where the pasture's top edge is, as a share of the picture's height.
   horizon: number
-  // Where the tractor first appears, as a share of the picture's width: just in front of the trees.
-  start: number
+  // Where it parks when motion is reduced, as a share of the picture's width: just in front of the trees.
+  parked: number
   // The tractor's width, as a share of the picture's width.
   tractorWidth: number
   // How fast it drives, as a share of the picture's width a second.
   speed: number
 }
 
-// On load the tractor pulls out from in front of the trees and drives off the left edge. After that
-// it comes back from off the right edge and crosses the full width, over and over. The loop's delay
-// is the first leg's length, so it takes over the moment the first leg ends.
+// From just off the right edge, across the full width and off the left edge, over and over.
 const Track = styled.div<{ $drive: Drive }>`
   position: absolute;
   left: 0;
   top: ${({ $drive }) => $drive.horizon}%;
   width: 100%;
-  ${({ $drive: { start, tractorWidth, speed } }) => {
-    const offLeft = -tractorWidth
-    const firstLeg = (start - offLeft) / speed
-    const fullWidth = (100 - offLeft) / speed
-    return css`
-      transform: translateX(${start}%);
-      animation:
-        ${move(start, offLeft)} ${firstLeg}s linear,
-        ${move(100, offLeft)} ${fullWidth}s linear ${firstLeg}s infinite;
-    `
-  }}
+  transform: translateX(100%);
+  ${({ $drive: { tractorWidth, speed } }) => css`
+    animation: ${move(100, -tractorWidth)} ${(100 + tractorWidth) / speed}s linear infinite;
+  `}
   @media (prefers-reduced-motion: reduce) {
     /* Parked in front of the trees. */
     animation: none;
+    transform: translateX(${({ $drive }) => $drive.parked}%);
   }
 `
 const PastureTractor = styled(Tractor)<{ $width: number }>`
@@ -126,8 +119,8 @@ const PastureTractor = styled(Tractor)<{ $width: number }>`
 // The trees and mountains on the right start at x 839 of 1317 on desktop and 282 of 376 on mobile.
 // Desktop drives about 16px a second on a 1317px screen; mobile goes a bigger share of its
 // narrower picture each second, so it doesn't crawl.
-const desktop: Drive = { horizon: 60.75, start: 59, tractorWidth: 4.5, speed: 1.2 }
-const mobile: Drive = { horizon: 48.05, start: 70, tractorWidth: 4.5, speed: 2.6 }
+const desktop: Drive = { horizon: 60.75, parked: 59, tractorWidth: 4.5, speed: 1.2 }
+const mobile: Drive = { horizon: 48.05, parked: 70, tractorWidth: 4.5, speed: 2.6 }
 
 const DrivingTractor = ({ drive }: { drive: Drive }) => (
   <Track $drive={drive}>
