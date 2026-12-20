@@ -78,6 +78,69 @@ const GlobalStyle = createGlobalStyle<{ pageBg: string }>`
       font-size: 18px;
       margin-bottom: 24px;
     }
+
+    /* Images keep their own size, up to the text column. */
+    img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 32px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875em;
+      background: ${({ theme }) => theme.colors.grey1};
+      border-radius: 4px;
+      padding: 0.15em 0.35em;
+    }
+    pre {
+      max-width: 700px;
+      overflow-x: auto;
+      background: ${({ theme }) => theme.colors.grey1};
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 0 0 32px;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: 15px;
+    }
+
+    /* Obsidian callouts come through as a blockquote with a bold title. */
+    blockquote {
+      max-width: 600px;
+      margin: 0 0 32px;
+      padding: 16px 20px;
+      border-left: 4px solid ${({ theme }) => theme.colors.primaryPale};
+      background: ${({ theme }) => theme.colors.grey1};
+      border-radius: 0 8px 8px 0;
+    }
+    blockquote p {
+      margin-bottom: 12px;
+    }
+    blockquote > :last-child {
+      margin-bottom: 0;
+    }
+
+    mark {
+      background: ${({ theme }) => theme.colors.primaryPale};
+      padding: 0 0.15em;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-bottom: 32px;
+      font-size: 16px;
+    }
+    th, td {
+      border-bottom: 1px solid ${({ theme }) => theme.colors.grey3};
+      padding: 8px 16px 8px 0;
+      text-align: left;
+    }
   }
 `
 const Wrapper = styled.div<ColorProps>`
