@@ -6,8 +6,8 @@ import { layout, space } from 'styled-system'
 import type { LayoutProps, SpaceProps } from 'styled-system'
 import { SectionTitle, MetaText, BodyText } from './Text'
 
+// One article in the Articles grid; the grid sets its width and the gutter around it.
 const Card = styled.div<LayoutProps & SpaceProps>`
-  max-width: 400px;
   ${layout}
   ${space}
 `
@@ -28,7 +28,7 @@ type Props = {
 const ArticleCard = ({ post }: Props) => {
   const to = `/blog/${post.frontmatter?.slug}`
   return (
-    <Card p={[1, 1, 2]} mb="3" as="article">
+    <Card as="article">
       <header>
         <Link to={to}>
           <SectionTitle mb={1} color="black">

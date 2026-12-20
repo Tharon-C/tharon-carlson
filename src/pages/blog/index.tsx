@@ -5,18 +5,28 @@ import Main from '../../components/Main'
 import Layout from '../../components/Layout'
 import Banner from '../../components/Banner'
 import ArticleCard from '../../components/ArticleCard'
-import Flex from '../../components/Flex'
+import styled from 'styled-components'
+import css from '@styled-system/css'
+import { gutter } from '../../theme'
+
+// The articles, left-aligned in two columns (one on phones), spaced by the gutter.
+const ArticleGrid = styled.div(css({
+  display: 'grid',
+  gridTemplateColumns: ['1fr', '1fr 1fr'],
+  gap: gutter,
+  alignItems: 'start',
+}))
 
 const BlogIndex = ({ data }: PageProps<Queries.BlogIndexQuery>) => {
   return (
     <Layout>
       <Banner />
       <Main>
-        <Flex justifyContent="center" flexWrap="wrap">
+        <ArticleGrid>
           {data.allMdx.nodes.map((node) =>
             <ArticleCard key={node.id} post={node} />
           )}
-        </Flex>
+        </ArticleGrid>
       </Main>
     </Layout>
   )

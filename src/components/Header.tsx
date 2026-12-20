@@ -8,6 +8,7 @@ import styled from 'styled-components'
 import { space, layout } from 'styled-system'
 import type { SpaceProps, LayoutProps } from 'styled-system'
 import css from '@styled-system/css'
+import { gutter } from '../theme'
 
 const Identity = styled(Link)`
   display: flex;
@@ -52,7 +53,7 @@ type Props = {
 }
 
 const Header = ({ isLanding = false }: Props) => (
-  <Nav px={[1, 1, 3]} py={[0, 2]}>
+  <Nav px={gutter} py={[0, 2]}>
     <Flex justifyContent="space-between">
     <Identity to='/'>
       <Logo mr={2} size={['50px', '50px', (isLanding ? '100px' : '75px')]} />
