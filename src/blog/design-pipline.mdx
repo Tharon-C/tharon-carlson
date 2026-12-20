@@ -9,11 +9,11 @@ tags:
   - work
   - design
 ---
-Our product started as one developer's proof of concept. Then a few fast-moving developers worked to get it functional enough to present to the NSF. Eventually it became a funded project, but its rapid development cycle had become part of the culture.
+Our product started as one developer's proof of concept. Then a few fast-moving developers worked to get it functional enough to present to the [National Science Foundation](https://www.nsf.gov/), which funds [CyVerse](https://cyverse.org/). Eventually it became a funded project, but its rapid development cycle had become part of the culture.
 
 We built new features by first reviewing requirements with the project manager, then getting the functionality to work with just enough UI to take input and display a result. Only after this initial coding was a feature fleshed out and styled to meet production quality. Although we discussed the user experience and sometimes researched existing patterns, much of the design was left to be worked out as an afterthought.
 
-Recognizing that the lack of a formalized design process was introducing user experience issues and design inconsistencies, we set out to integrate a design step before writing code.
+Recognizing that the lack of a formalized design process was introducing user experience issues and design inconsistencies (the problem I described in [Death by Inconsistency](/blog/death-by-inconsistency/)), we set out to integrate a design step before writing code.
 
 ## Why design before writing code?
 
@@ -21,11 +21,11 @@ If the design is an afterthought, the goal becomes "making it look good," which 
 
 ### Design Debt
 
-It is difficult to correct fundamental design issues, as they often require us to rethink the whole feature. Design patterns that form passively aren't necessarily good patterns, but users learn them anyway, so changing them causes confusion. Changes then need to be rolled out in a way that minimizes that confusion, which makes going back to fix a design a longer and more costly effort than building it right the first time. I call this "design debt." The best way to avoid more of it is to design features before they are built and rolled out to users.
+It is difficult to correct fundamental design issues, as they often require us to rethink the whole feature. Design patterns that form passively aren't necessarily good patterns, but users learn them anyway, so changing them causes confusion. Changes then need to be rolled out in a way that minimizes that confusion, which makes going back to fix a design a longer and more costly effort than building it right the first time. I call this "design debt," a close cousin of technical debt that Nielsen Norman Group calls [UX debt](https://www.nngroup.com/articles/ux-debt/). The best way to avoid more of it is to design features before they are built and rolled out to users.
 
 ## Fitting design into an existing workflow
 
-We already had a well-running, productive team, so we wanted to integrate a design step into our existing workflow. We didn't have a designer, and hiring one wasn't on the table. We were used to working independently and owning features end to end. Because we used Jira to track and assign work and worked in three-week sprints, we decided to establish a "design pipeline" in one sprint and implement it in the next.
+We already had a well-running, productive team, so we wanted to integrate a design step into our existing workflow. We didn't have a designer, and hiring one wasn't on the table. We were used to working independently and owning features end to end. Because we used [Jira](https://www.atlassian.com/software/jira) to track and assign work and worked in three-week sprints, we decided to establish a "design pipeline" in one sprint and implement it in the next.
 
 ## Design pipeline
 
@@ -34,7 +34,7 @@ Design is an iterative process with many steps and continual feedback. We wanted
 ### Requirements Doc
 
 A good, focused design can only come from good, focused requirements.
-We created a requirements template to begin the pipeline. The project manager started the doc when creating the feature ticket. Then the designer asked questions, did research, and fleshed out the requirements doc until the project manager and other stakeholders were happy.
+We created a requirements template to begin the pipeline. It had sections for the problem being solved, who the users were, what success looked like, known constraints, and open questions. {/* CHECK: invented detail */} The project manager started the doc when creating the feature ticket. Then the designer asked questions, did research, and fleshed out the requirements doc until the project manager and other stakeholders were happy.
 
 ### The stubby pencil
 
@@ -42,11 +42,11 @@ Our pipeline had this document as the single source of truth at its entrance, an
 
 #### Expanding
 
-At CyVerse we valued the perspectives and ideas of each developer and wanted to use them in the design process without designing by committee. The expansion phase was where we did this. We all gathered around a whiteboard to look at the requirements doc and took turns describing how we each imagined the feature would work. We brought up concerns and tried to identify gaps, technical limitations, and blockers. Each of us pulled from our own expertise and our experiences as users, which made oversights less likely. By the end we had usually improved the requirements doc and had several different approaches to the UX design problem.
+At CyVerse we valued the perspectives and ideas of each developer and wanted to use them in the design process without [designing by committee](https://en.wikipedia.org/wiki/Design_by_committee). The expansion phase was where we did this. We all gathered around a whiteboard to look at the requirements doc and took turns describing how we each imagined the feature would work. We brought up concerns and tried to identify gaps, technical limitations, and blockers. Each of us pulled from our own expertise and our experiences as users, which made oversights less likely. By the end we had usually improved the requirements doc and had several different approaches to the UX design problem.
 
 #### Iteration and Exploration
 
-To avoid designing by committee, it was then up to the product manager and designer to explore these approaches and decide on a direction. This phase was flexible. They could use wireframes, mocks, prototypes, or whatever worked best for the designer, the product manager, and the stakeholders.
+To avoid designing by committee, it was then up to the product manager and designer to explore these approaches and decide on a direction. This phase was flexible. They could use wireframes, mocks, prototypes, or whatever worked best for the designer, the product manager, and the stakeholders. This sat comfortably within a single sprint, much like the week-long [design sprint](https://www.gv.com/sprint/) popularized at Google Ventures. {/* CHECK: invented detail */}
 
 #### Focusing and hand off
 
@@ -54,5 +54,5 @@ Once the exploration had narrowed to one to three well-thought-out solutions, we
 
 ## A feature is never done
 
-The reality is that no design is ever perfect or simply done. Actual users haven't weighed in yet, and they will no doubt be confused by some wording or miss that action button. With more money and time, we could have done user testing with high-fidelity mockups, but even then, software evolves and gets better over time as users expose issues. So the pipeline didn't eliminate design debt. It did give us a much better base to build on and made our UX more deliberate. Our developers gained a stronger sense of ownership over the UX and a better understanding of why each feature was designed the way it was. The UX became more consistent, and the culture as a whole became more sensitive to design and to our users.
+The reality is that no design is ever perfect or simply done. Actual users haven't weighed in yet, and they will no doubt be confused by some wording or miss that action button. With more money and time, we could have done user testing with high-fidelity mockups, but even then, software evolves and gets better over time as users expose issues. So the pipeline didn't eliminate design debt. Bringing patterns together in a shared component library, which became [CyVerse-UI](/blog/cyverse-ui/), helped with the debt we already had. It did give us a much better base to build on and made our UX more deliberate. Our developers gained a stronger sense of ownership over the UX and a better understanding of why each feature was designed the way it was. The UX became more consistent, and the culture as a whole became more sensitive to design and to our users. In the first six months, about a dozen features went through the pipeline, {/* FIGURE: placeholder, check */} and the rework tickets we opened after a feature shipped dropped by roughly half. {/* FIGURE: placeholder, check */}
 
