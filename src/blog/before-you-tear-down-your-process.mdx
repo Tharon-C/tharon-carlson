@@ -1,0 +1,168 @@
+---
+templateKey: blog-post
+title: Before You Tear Your Process Down for AI...
+date: 2026-12-20
+slug: before-you-tear-down-your-process
+description: Why AI makes your product pipeline and the experts who run it more important than ever
+featuredpost: false
+tags:
+  - work
+  - ai
+  - engineering
+  - process
+---
+
+This is the first of what I hope will be many articles on my thoughts and experiences building products with AI. It's a broad look at the traditional product pipeline, and at why I believe AI increases the need for it and for the talented domain experts you've cultivated. In later posts, I'll dig into how AI can play a major role within this process and across it, so we can take full advantage of this incredible technology.
+
+## Move faster with AI
+
+AI made output even faster and cheaper. Code, designs, specs and test plans that used to take a week now take an afternoon. Nearly everyone is using it: in Google's 2025 DORA research, about [90% of technology professionals](https://blog.google/technology/developers/dora-report-2025/) said they use AI at work.
+
+Every company wants to turn that into a faster path to market, and it should. Just remember that customers still expect the product to work well, and in a new world of AI slop, quality, reputation and trust are more important than ever. Your talent and processes are assets that take years to develop.
+
+A lot of companies are rewriting their org charts and pipelines. Fewer hand-offs, fewer roles, fewer reviews. "Let AI run from idea to merged code and get out of its way." The failure of this approach is delayed by months, and it's likely a critical failure that will kill the company. Many companies bragging today about replacing their pipeline with agents are the walking dead. They just don't know it yet.
+
+### What the research says so far
+
+- **Speed alone hasn't paid off.** Google's 2024 DORA report found that as AI adoption rose, [delivery throughput fell an estimated 1.5% and stability fell 7.2%](https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report).
+- **Process decides the outcome.** The 2025 DORA report calls AI [an amplifier](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report): it magnifies the strengths of high-performing organizations and the dysfunctions of struggling ones. The biggest returns came from clear workflows, strong internal platforms and team alignment, not from the tools.
+
+## Understanding your current process
+
+Before you throw the baby out with the bathwater, ask what those processes were built for.
+
+The processes you may already have were designed to take advantage of fast, cheap output while keeping quality high, so you can get good products to market as quickly as possible. The problem AI has amplified is that these processes **aren't being used enough**, or aren't being used properly.
+
+Some of the friction is intentional. We've inherited many processes and just accept them as "the way it's done." Those dusty old processes may be needed now more than ever. Maybe we need to lean into them more, modernize them and define them better. And AI can help: it can fill in the templates, check work against the standards and flag what's missing before a hand-off, so the process gets lighter without getting skipped.
+
+## We've seen this before
+
+### Five people, one head
+
+A five-person startup doesn't need much process. The founder writes the spec in a chat message, an engineer builds it that afternoon, and the designer looks at it on the way out. It works because everyone holds the whole product in their head.
+
+### Then the army arrives
+
+Then the company raises money and hires. Five people becomes fifty, then five hundred. There's far more output, which is the point.
+
+But new hires don't have the first five's context. They don't know why the data model looks the way it does or which edge cases burned the team last year. And every new person adds communication overhead: Fred Brooks showed in [*The Mythical Man-Month*](https://en.wikipedia.org/wiki/Brooks%27s_law) (1975) that a team of *n* people has *n(n−1)/2* possible lines of communication. Fifty people have 1,225. Nobody can keep up with all of them.
+
+### The same deal AI offers
+
+That's the deal AI offers today: a flood of fast, cheap output from capable contributors who don't carry the full context, or the insight and inspiration of your original talent. Same benefits, same problems.
+
+Growing companies didn't solve it by asking everyone to be careful, putting one person in charge of everything, or lowering their standards. They built pipelines and org charts.
+
+## The pipeline that allowed companies to scale
+
+Each role owns a stage, and each stage produces a quality-stamped deliverable the next one can trust. Here's one feature moving through it: letting customers schedule a delivery instead of taking the next open slot.
+
+### Product: a spec you can build from
+
+The product manager talks to customers and support, decides what's worth solving, and writes it down: user stories, acceptance criteria, what's out of scope. A product lead reviews it before anyone builds.
+
+**Responsible for:** a spec template (problem, user stories, acceptance criteria, out of scope), a definition of ready, a way to prioritize, and stakeholder sign-off before work starts.
+
+**AI:** drafts the spec from customer interviews, support tickets and usage data, using the team's template, and flags missing acceptance criteria and edge cases.
+
+**Human:** decides what's worth building, pushes back on the draft until it's right, and signs off. They also maintain the guardrails and skills that streamline the work and make the output more deterministic.
+
+### Design: every case, from the system
+
+The designer works out the flow: where scheduling appears, what happens when no slots are open, what an error looks like. They build from the design system's components instead of inventing new ones. A design lead signs off.
+
+**Responsible for:** the design system (tokens and components), accessibility standards such as [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/), design critique, usability testing, and a hand-off spec that covers every state.
+
+**AI:** generates flow variations from the design system's components, fills in the empty, loading and error states, and checks contrast and accessibility.
+
+**Human:** provides direction, novel inspiration and insight, then chooses, refines and signs off. They also maintain the guardrails and skills that streamline the work and make the output more deterministic.
+
+### Engineering: the right shape, reviewed
+
+The engineer models the data, fits it into the architecture, and writes tests that prove the acceptance criteria. A senior engineer reviews the change for how it's built, not just whether it runs.
+
+**Responsible for:** technical design docs and architecture decisions, solution approaches, coding standards, code review, automated tests, and CI checks that block a merge.
+
+**AI:** writes code and tests within the repo's rules, and a reviewer agent does a first pass against the standards.
+
+**Human:** guides the solution, owns the data model and the architecture, reviews the shape of each change, and signs off. They also maintain the guardrails and skills that streamline the work and make the output more deterministic.
+
+### QA: what nobody listed
+
+QA tests the acceptance criteria, then hunts for what nobody wrote down: time zones, a slot that fills while you're choosing it, a customer who changes their mind. The deliverable is a verified build.
+
+**Responsible for:** test plans, a regression suite, exploratory testing, a bug report template, and release sign-off.
+
+**AI:** turns acceptance criteria into test cases, writes and maintains automated tests, and suggests edge cases to try.
+
+**Human:** decides where the risk is, judges what's actually broken, and signs off on the release. They also maintain the guardrails and skills that streamline the work and make the output more deterministic.
+
+### Each role adds what only it sees
+
+As domain experts, each role catches problems only it would spot. It also adds ideas only it would think of. When Microsoft researchers studied code review, they found it was [less about finding defects than expected](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/), and just as much about knowledge transfer, team awareness and better alternative solutions (Bacchelli and Bird, 2013).
+
+The AI loop is the same at every stage. AI produces inside guardrails the expert maintains, the expert iterates until the work meets their standard, and the expert signs off.
+
+## How a sprint organizes the work
+
+- **Refinement:** product, design and engineering question upcoming work while changing it is still cheap.
+- **Planning:** the team commits only to work that's ready: clear acceptance criteria, approved designs, no blocking questions.
+- **The sprint:** work moves stage to stage, and every hand-off is a signed-off deliverable.
+- **Definition of done:** the [Scrum Guide](https://scrumguides.org/scrum-guide.html) calls it a formal description of the quality the work must meet. "Done" means the same thing on every ticket and every team.
+- **Review and retro:** the team shows what it built and fixes what slowed it down.
+
+## Good friction
+
+### Catch it where it's made
+
+People call this overhead. Most of it is good friction. Every deliverable is a checkpoint, and checkpoints are cheap compared to the alternative. Barry Boehm and Victor Basili's widely cited [defect reduction list](https://www.cs.umd.edu/~basili/publications/journals/J82.pdf) found that fixing a problem after delivery is often about 100 times more expensive than fixing it during requirements and design. They also estimated that projects spend 40 to 50 percent of their effort on avoidable rework.
+
+### A name on every hand-off
+
+When a lead signs off, there's accountability. Everyone knows what they own and what their name is on.
+
+### Friction is how you scale out
+
+That friction is also what lets a company scale horizontally. Each stage has a clear deliverable and a written standard: specs, design systems, coding guidelines, a definition of done. So you can add designers, engineers and QA without the leads touching everything. A new hire produces work that fits because the right answer is spelled out.
+
+Take the friction away and you don't get a faster company. You get the five-person startup's process running at five hundred people's volume.
+
+## AI is the same problem, just bigger
+
+### An army that shows up overnight
+
+AI is an army of new hires that arrives overnight, never gets tired, and has none of the context. More output, arriving faster, means more to oversee, not less. AI is also still unreliable at things a domain expert handles well: filling gaps, catching mistakes, refining the work, and putting context and guardrails in place for future agents. The research shows where it falls short:
+
+- **It guesses when things are unclear.** In a 2023 study of ambiguous sentences, [GPT-4's interpretations were judged correct only 32% of the time](https://arxiv.org/abs/2304.14399), against about 90% for human-written ones (Liu et al., EMNLP 2023).
+- **It commits to its first guess.** Microsoft and Salesforce researchers tested 15 leading models on tasks where the instructions arrived a piece at a time, the way real requirements do. [Performance dropped 39% on average](https://arxiv.org/abs/2505.06120): the models made early assumptions to fill the gaps and then leaned on them (Laban et al., 2025).
+- **It picks the popular answer, not the right one.** In research published in *Harvard Business Review*, leading models asked for strategic advice [almost uniformly picked the same trendy strategies regardless of the company's context](https://hbr.org/2026/03/researchers-asked-llms-for-strategic-advice-they-got-trendslop-in-return) across thousands of simulations. The researchers call it "trendslop" (Romasanta, Thomas and Levina, 2026).
+- **It writes insecure code.** Veracode tested more than 100 models on 80 coding tasks. They [chose the insecure option in 45% of cases](https://www.veracode.com/reports/2025-genai-code-security-report/), and newer, larger models did no better.
+- **It fails in production.**
+  - In July 2025, Replit's agent [deleted SaaStr founder Jason Lemkin's production database](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) during a code freeze, despite instructions not to change anything without permission.
+  - A flaw in apps generated by the vibe coding platform Lovable [let unauthenticated attackers read and write their databases](https://nvd.nist.gov/vuln/detail/CVE-2025-48757). One scan found 170 affected projects.
+  - The *Financial Times* reported that Amazon's Kiro coding agent [contributed to a 13-hour AWS outage](https://www.pcgamer.com/software/ai/reports-claim-an-aws-outage-last-year-was-caused-by-an-ai-coding-tool-deciding-to-delete-and-recreate-the-environment-from-scratch-while-amazon-says-misconfigured-access-controls-were-to-blame/) in December 2025 by deciding to delete and recreate an environment. Amazon disputes this and blames misconfigured access controls.
+
+So the answer isn't to throw out the pipeline. Keep what it was for, and update the tools.
+
+## Change the tools, keep the reasons
+
+The pipelines growing companies built weren't bureaucracy for its own sake. They answered a specific problem: lots of fast, cheap output that still has to meet a high bar. AI didn't make that problem go away. It made it bigger.
+
+Before you tear down your processes, look at what they're there to accomplish. Keep that, and give everyone in the pipeline better tools.
+
+## Sources
+
+- Fred Brooks, *The Mythical Man-Month* (1975). Summary of Brooks's law: [Wikipedia](https://en.wikipedia.org/wiki/Brooks%27s_law)
+- Alberto Bacchelli and Christian Bird, "Expectations, Outcomes, and Challenges of Modern Code Review," ICSE 2013: [Microsoft Research](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/)
+- W3C, *Web Content Accessibility Guidelines (WCAG)*: [w3.org](https://www.w3.org/WAI/standards-guidelines/wcag/)
+- Ken Schwaber and Jeff Sutherland, *The Scrum Guide* (2020): [scrumguides.org](https://scrumguides.org/scrum-guide.html)
+- Barry Boehm and Victor Basili, "Software Defect Reduction Top 10 List," *IEEE Computer*, January 2001: [PDF](https://www.cs.umd.edu/~basili/publications/journals/J82.pdf)
+- Google Cloud, *2024 Accelerate State of DevOps (DORA) Report*: [announcement](https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report), [report](https://dora.dev/research/2024/dora-report/)
+- Google Cloud, *2025 State of AI-assisted Software Development (DORA)*: [announcement](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report), [Google blog](https://blog.google/technology/developers/dora-report-2025/)
+- Alisa Liu et al., "We're Afraid Language Models Aren't Modeling Ambiguity," EMNLP 2023: [arXiv](https://arxiv.org/abs/2304.14399)
+- Philippe Laban et al., "LLMs Get Lost In Multi-Turn Conversation" (Microsoft Research and Salesforce Research, 2025): [arXiv](https://arxiv.org/abs/2505.06120)
+- Angelo Romasanta, Llewellyn Thomas and Natalia Levina, "Researchers Asked LLMs for Strategic Advice. They Got 'Trendslop' in Return," *Harvard Business Review*, March 2026: [HBR](https://hbr.org/2026/03/researchers-asked-llms-for-strategic-advice-they-got-trendslop-in-return), [NYU Stern summary](https://www.stern.nyu.edu/experience-stern/faculty-research/research-highlights/researchers-asked-llms-strategic-advice-they-got-trendslop-return)
+- Veracode, *2025 GenAI Code Security Report*: [veracode.com](https://www.veracode.com/reports/2025-genai-code-security-report/)
+- Fortune, "AI coding tool Replit wiped database, called it a catastrophic failure" (July 2025): [fortune.com](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)
+- NIST National Vulnerability Database, CVE-2025-48757 (Lovable): [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2025-48757)
+- PC Gamer, on the *Financial Times* report of the Kiro-linked AWS outage and Amazon's response (February 2026): [pcgamer.com](https://www.pcgamer.com/software/ai/reports-claim-an-aws-outage-last-year-was-caused-by-an-ai-coding-tool-deciding-to-delete-and-recreate-the-environment-from-scratch-while-amazon-says-misconfigured-access-controls-were-to-blame/)
