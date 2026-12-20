@@ -130,7 +130,7 @@ const DrivingTractor = ({ drive }: { drive: Drive }) => (
 )
 
 const Banner = () => (
-  <Box height={[ '100px', '150px', '200px']}>
+  <Box height="100px">
     <BannerWrapper>
       <Sky />
       <Landscape display={['none', 'none', 'block']}>
