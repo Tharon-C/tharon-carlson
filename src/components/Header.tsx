@@ -62,7 +62,7 @@ const Header = ({ isLanding = false }: Props) => (
           Tharon Carlson
         </Text>
         <Text as="p" textStyle="smallText" lineHeight="heading" fontSize={[1, 1, (isLanding ? 3 : 2) ]}>
-          Front End Developer / UI Designer
+          Senior Engineer · Systems, Product &amp; Design
         </Text>
       </div>
     </Identity>
