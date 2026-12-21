@@ -15,7 +15,7 @@ type Props = {
 const EntryLinks = ({ style }: Props) => {
   return (
     <NavWrapper style={style}>
-      <Button $large to="/about">
+      <Button $large to="/blog">
         Enter Site
       </Button>
     </NavWrapper>
