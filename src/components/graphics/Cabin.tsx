@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import Trees from './Trees';
 import Dude from './Dude';
+import Chicken from './Chicken';
 import Clouds from './Clouds';
 
 const StyledClouds = styled(Clouds)({
@@ -32,6 +33,13 @@ const Cabin = ({ styleWrapper }: Props) => {
           width="20%"
           y="-105"
           x="0"
+        />
+        {/* On the grass between the bench and the mountains, at the guy's scale. */}
+        <Chicken
+          width="27.6"
+          height="19.44"
+          x="122"
+          y="166.5"
         />
         <Trees
           width="15%"

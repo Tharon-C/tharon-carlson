@@ -8,6 +8,7 @@ import clouds from '../images/banner-clouds.svg'
 import styled, { css, keyframes } from 'styled-components'
 import Box from './Box'
 import Tractor, { TRACTOR_WIDTH } from './graphics/Tractor'
+import Cow from './graphics/Cow'
 
 // The home page's clouds, drifting right across the sky behind the logo, the links and the mountains.
 // The picture repeats every half of its width (800 of 1600), so sliding it along by one repeat loops
@@ -94,15 +95,21 @@ type Drive = {
   speed: number
 }
 
-// From just off the right edge, across the full width and off the left edge, over and over.
+// It turns 1% of the width past each edge, so not a pixel of it shows while it turns.
+const MARGIN = 1
+// Seconds to cross once: from just off one edge to just off the other.
+const crossing = ({ tractorWidth, speed }: Drive) => (100 + tractorWidth + 2 * MARGIN) / speed
+
+// From just off the right edge, across the full width and off the left edge, then back again
+// the other way, over and over.
 const Track = styled.div<{ $drive: Drive }>`
   position: absolute;
   left: 0;
   top: ${({ $drive }) => $drive.horizon}%;
   width: 100%;
   transform: translateX(100%);
-  ${({ $drive: { tractorWidth, speed } }) => css`
-    animation: ${move(100, -tractorWidth)} ${(100 + tractorWidth) / speed}s linear infinite;
+  ${({ $drive }) => css`
+    animation: ${move(100 + MARGIN, -$drive.tractorWidth - MARGIN)} ${crossing($drive)}s linear infinite alternate;
   `}
   @media (prefers-reduced-motion: reduce) {
     /* Parked in front of the trees. */
@@ -110,24 +117,73 @@ const Track = styled.div<{ $drive: Drive }>`
     transform: translateX(${({ $drive }) => $drive.parked}%);
   }
 `
-const PastureTractor = styled(Tractor)<{ $width: number }>`
-  width: ${({ $width }) => $width}%;
-  /* Wheels on the pasture's edge, sunk in a touch, and turned to face left. */
-  transform: translateY(-92%) scaleX(-1);
+// Wheels on the pasture's edge, sunk in a touch. It faces left on the way out and turns to face
+// right for the way back while it is off the edge, where no one sees it turn.
+const LEFT = 'translateY(-92%) scaleX(-1)'
+const RIGHT = 'translateY(-92%) scaleX(1)'
+const turnAround = keyframes`
+  0% { transform: ${LEFT}; }
+  50% { transform: ${RIGHT}; }
+  100% { transform: ${RIGHT}; }
+`
+// One turn-around animation spans both crossings, so it stays in step with the track.
+const PastureTractor = styled(Tractor)<{ $drive: Drive }>`
+  width: ${({ $drive }) => $drive.tractorWidth}%;
+  transform: ${LEFT};
+  animation: ${turnAround} ${({ $drive }) => 2 * crossing($drive)}s step-end infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `
 
 // The trees and mountains on the right start at x 839 of 1317 on desktop and 282 of 376 on mobile.
 // Desktop drives about 12px a second on a 1317px screen; mobile goes a bigger share of its
 // narrower picture each second, so it doesn't crawl.
 const desktop: Drive = { horizon: 60.75, parked: 59, tractorWidth: 4.5, speed: 0.9 }
-const mobile: Drive = { horizon: 48.05, parked: 70, tractorWidth: 4.5, speed: 2 }
+const mobile: Drive = { horizon: 48.05, parked: 70, tractorWidth: 8, speed: 2 }
 
 const DrivingTractor = ({ drive }: { drive: Drive }) => (
   <Track $drive={drive}>
     {/* Its speed in its own units: the share of the width a second, times its units per share. */}
-    <PastureTractor moving speed={drive.speed * TRACTOR_WIDTH / drive.tractorWidth} $width={drive.tractorWidth} />
+    <PastureTractor moving speed={drive.speed * TRACTOR_WIDTH / drive.tractorWidth} $drive={drive} />
   </Track>
 )
+
+type Pasture = {
+  // Where it stands, as a share of the picture's width.
+  left: number
+  // The pasture's top edge, as a share of the picture's height.
+  horizon: number
+  // Its width, as a share of the picture's width, and the picture's width over its height.
+  width: number
+  aspect: number
+}
+// The drawing is 200 by 130. The horizon crosses it at 98, a little above its knees, so most
+// of it stands against the sky and mountains.
+const COW_HEIGHT = 130 / 200
+const COW_MIDDLE = 98 / 130
+// Where its hooves go, as a share of the picture's height, so the horizon crosses it at COW_MIDDLE.
+const ground = ({ horizon, width, aspect }: Pasture) => horizon + width * COW_HEIGHT * aspect * (1 - COW_MIDDLE)
+
+// A cow on the pasture, in front of the tractor's track.
+const CowOnPasture = styled(Cow)<{ $at: Pasture }>`
+  position: absolute;
+  left: ${({ $at }) => $at.left}%;
+  top: ${({ $at }) => ground($at)}%;
+  width: ${({ $at }) => $at.width}%;
+  transform: translateY(-100%);
+`
+// It may wander from just off the left edge to just off the right one. The drawing is 200 units
+// wide, and it is `width` per cent of the picture, so a per cent of the picture is 200 / width units.
+const COW_UNITS = 200
+const PastureCow = ({ at }: { at: Pasture }) => {
+  const perCent = COW_UNITS / at.width
+  const range: [number, number] = [-(at.left * perCent) - COW_UNITS - 20, (100 - at.left) * perCent + 20]
+  return <CowOnPasture $at={at} range={range} />
+}
+
+const desktopCow: Pasture = { left: 22, horizon: desktop.horizon, width: 3.5, aspect: 1317 / 209 }
+const mobileCow: Pasture = { left: 15, horizon: mobile.horizon, width: 7, aspect: 376 / 73 }
 
 // Between the small and medium breakpoints the nav links sit beside the small logo, so the
 // header is about 40px shorter; the extra height keeps the content clear of the hills.
@@ -138,10 +194,12 @@ const Banner = () => (
       <Landscape display={['none', 'none', 'block']}>
         <img src={banner} alt="" />
         <DrivingTractor drive={desktop} />
+        <PastureCow at={desktopCow} />
       </Landscape>
       <Landscape display={['block', 'block', 'none']}>
         <img src={mobileBanner} alt="" />
         <DrivingTractor drive={mobile} />
+        <PastureCow at={mobileCow} />
       </Landscape>
     </BannerWrapper>
   </Box>

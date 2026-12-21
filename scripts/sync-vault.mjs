@@ -109,33 +109,26 @@ const imageSize = (options = '') => {
 }
 
 const convert = (article, ctx) => {
+  // The body is rendered as Obsidian reads it; the title comes from the frontmatter.
   const lines = article.body.replace(/\r\n/g, '\n').split('\n')
-
-  // The # title and the series line are for the vault; the site shows the frontmatter title.
-  let start = 0
-  while (start < lines.length && !lines[start].trim()) start++
-  if (/^#\s/.test(lines[start] ?? '')) start++
-  while (start < lines.length && !lines[start].trim()) start++
-  if (/^\*Series piece/.test(lines[start] ?? '')) start++
 
   // Split into fenced code, passed through as written, and text to convert.
   const blocks = []
   let text = []
   let fence = null
-  let skipping = false
   const flush = () => {
     if (text.length) blocks.push({ code: false, value: text.join('\n') })
     text = []
   }
-  for (const line of lines.slice(start)) {
+  for (const line of lines) {
     if (fence) {
       blocks.at(-1).value += '\n' + line
       if (new RegExp(`^\\s*${fence[0]}{${fence.length},}\\s*$`).test(line)) fence = null
       continue
     }
-    // ## To do is the article's working list; it ends at the next ## heading.
-    if (/^##\s/.test(line)) skipping = /^##\s+To do\s*$/i.test(line)
-    if (skipping) continue
+    // The site shows the title above the body, so a # heading would be a second title.
+    if (/^#\s/.test(line)) ctx.warn(article, `has a # heading, "${line.replace(/^#\s+/, '')}", which shows as a second title; the title comes from the frontmatter`)
+    if (/^##\s+To do\s*$/i.test(line)) ctx.warn(article, `still has a ## To do section, which shows on the site`)
     const open = line.match(/^\s*(`{3,}|~{3,})/)
     if (open) {
       flush()
