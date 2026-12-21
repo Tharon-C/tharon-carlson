@@ -60,7 +60,17 @@ Growing companies didn't solve it by asking everyone to be careful, putting one 
 
 ## The pipeline that allowed companies to scale
 
-Each role owns a stage, and each stage produces a quality-stamped deliverable the next one can trust. Here's one feature moving through it: letting customers schedule a delivery instead of taking the next open slot.
+Each role owns a stage, and each stage produces a quality-stamped deliverable the next one can trust.
+
+### Each role adds what only it sees
+
+As domain experts, each role catches problems only it would spot. It also adds ideas only it would think of. When Microsoft researchers studied code review, they found it was [less about finding defects than expected](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/), and just as much about knowledge transfer, team awareness, and better alternative solutions (Bacchelli and Bird, 2013).
+
+The AI loop is the same at every stage. AI produces inside guardrails the expert maintains, the expert iterates until the work meets their standard, and the expert signs off.
+
+### A closer look at the pipeline
+
+Here's one feature moving through it: letting customers schedule a delivery instead of taking the next open slot.
 
 ### Product: a spec you can build from
 
@@ -101,12 +111,6 @@ QA tests the acceptance criteria, then hunts for what nobody wrote down: time zo
 **AI:** turns acceptance criteria into test cases, writes and maintains automated tests, and suggests edge cases to try.
 
 **Human:** decides where the risk is, judges what's actually broken, and signs off on the release. They also maintain the guardrails and skills that streamline the work and make the output more deterministic.
-
-### Each role adds what only it sees
-
-As domain experts, each role catches problems only it would spot. It also adds ideas only it would think of. When Microsoft researchers studied code review, they found it was [less about finding defects than expected](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/), and just as much about knowledge transfer, team awareness, and better alternative solutions (Bacchelli and Bird, 2013).
-
-The AI loop is the same at every stage. AI produces inside guardrails the expert maintains, the expert iterates until the work meets their standard, and the expert signs off.
 
 ## How a sprint organizes the work
 
