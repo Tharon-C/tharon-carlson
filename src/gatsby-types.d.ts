@@ -2022,7 +2022,7 @@ type StringQueryOperatorInput = {
 type BlogIndexQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-type BlogIndexQuery = { readonly allMdx: { readonly nodes: ReadonlyArray<{ readonly id: string, readonly excerpt: string | null, readonly frontmatter: { readonly date: string | null, readonly description: string | null, readonly title: string | null, readonly slug: string | null } | null }> } };
+type BlogIndexQuery = { readonly allMdx: { readonly nodes: ReadonlyArray<{ readonly id: string, readonly frontmatter: { readonly date: string | null, readonly description: string | null, readonly title: string | null, readonly slug: string | null } | null }> } };
 
 type BlogPostQueryVariables = Exact<{
   id: InputMaybe<Scalars['String']>;

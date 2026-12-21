@@ -4,31 +4,42 @@ import Pen from './graphics/Pen'
 import Pencil from './graphics/Pencil'
 
 // A pen and a pencil lying in the right margin beside a post or the About page, each a little off straight and
-// staggered down the page. They are 5.5in long, true to size, so they only show where the margin
-// beside the 600px text column is wide enough to hold them.
+// staggered down the page. Where the margin beside the 600px text column is its full 340px they are
+// 5.5in long, true to size. On narrower windows the margin narrows, and the whole arrangement shrinks
+// with it, down to 760px wide; below that, on phones, they're gone.
+
+// The margin's width, from 340px down: the page content is at most 980px wide and the text column
+// with its gutter takes the first 640px of it.
+const FULL = 340
+const MARGIN = `min(${FULL}px, calc(100vw - 640px))`
+// A length in the full-size layout, scaled to the margin's width.
+const scaled = (px: number) => `calc(var(--margin) * ${px / FULL})`
+// The pen and the pencil are 5.5in, 528px, long at full size.
+const LENGTH = 528
 
 const Margin = styled.div`
+  --margin: ${MARGIN};
   display: none;
   position: absolute;
   top: 0;
   right: 0;
-  width: 340px;
-  height: 820px;
+  width: var(--margin);
+  height: ${scaled(820)};
   pointer-events: none;
-  @media (min-width: 1000px) {
+  @media (min-width: 760px) {
     display: block;
   }
   svg {
     position: absolute;
-    width: 5.5in;
+    width: ${scaled(LENGTH)};
     filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.12));
   }
 `
-// Centered on a point in the margin, then turned. Lying down the page, the pencil's point
-// is toward the bottom and the pen's toward the top.
+// Centered on a point in the full-size margin, then turned. Lying down the page, the pencil's
+// point is toward the bottom and the pen's toward the top.
 const at = (x: number, y: number, degrees: number) => `
-  left: calc(${x}px - 2.75in);
-  top: ${y}px;
+  left: ${scaled(x - LENGTH / 2)};
+  top: ${scaled(y)};
   transform: translateY(-50%) rotate(${degrees}deg);
 `
 const LyingPencil = styled(Pencil)`

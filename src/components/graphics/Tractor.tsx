@@ -1,4 +1,4 @@
-import React, { useId } from 'react'
+import React from 'react'
 import styled, { css, keyframes } from 'styled-components'
 
 // A small red tractor pulling a flail mower, facing right (flip it with scaleX(-1) to face left).
@@ -9,7 +9,8 @@ const redDark = '#b0221c'
 const tire = '#212121'
 const rim = '#FAFAFA'
 const metal = '#424242'
-const glass = '#d1f2fe'
+const grill = '#757575'
+const silver = '#c9cdd0'
 
 const spin = keyframes`
   to { transform: rotate(360deg); }
@@ -65,7 +66,7 @@ const Wheel = ({ className, cx, cy, r }: { className: string, cx: number, cy: nu
 )
 
 // The guy from the home page (graphics/Dude), head and shoulders, sitting in the cab. His shapes
-// are copied from Dude at a scale that fits the window; the window clips him at the chest.
+// are copied from Dude at a scale that fits under the canopy.
 const DRIVER_SCALE = 0.027
 const Driver = () => (
   <g transform={`translate(${12.5 - 470 * DRIVER_SCALE} ${5.5 - 15 * DRIVER_SCALE}) scale(${DRIVER_SCALE})`}>
@@ -76,8 +77,6 @@ const Driver = () => (
 )
 
 const Tractor = ({ moving = false, speed = 25, className }: Props) => {
-  // Each tractor on the page needs its own id for the window's clip path.
-  const windowId = useId()
   return (
   <Svg $moving={moving} $speed={speed} className={className} viewBox={`${VIEW_LEFT} 0 ${TRACTOR_WIDTH} 34`} aria-hidden="true">
     {/* The flail mower: a low housing just off the ground, on a hitch arm, with a roller at the back. */}
@@ -88,26 +87,33 @@ const Tractor = ({ moving = false, speed = 25, className }: Props) => {
       <circle cx="-12" cy="32" r="1.5" fill={metal} />
     </g>
     <g className="body">
-      {/* Exhaust */}
+      {/* Exhaust: a straight pipe with a gravity flap, hinged at the back, propped open a little */}
       <rect x="33" y="4" width="2.5" height="8" fill={metal} />
-      <rect x="32.5" y="3" width="3.5" height="1.5" rx="0.5" fill={metal} />
-      {/* Cab */}
+      <path d="M32.8 3.9 L35.9 2.8 L36.1 3.4 L33 4.5 Z" fill={metal} />
+      {/* Cab: a canopy held up by a single post at the back */}
       <rect x="4" y="2" width="17" height="2.5" rx="1" fill={redDark} />
       <rect x="5" y="4" width="2" height="12" fill={red} />
-      <rect x="18" y="4" width="2" height="12" fill={red} />
-      <clipPath id={windowId}>
-        <rect x="7" y="4.5" width="11" height="9" />
-      </clipPath>
-      <rect x="7" y="4.5" width="11" height="9" fill={glass} />
-      <g clipPath={`url(#${windowId})`}>
-        <Driver />
-      </g>
+      {/* The driver sits in the open under it; the chassis hides him below the chest. */}
+      <Driver />
       {/* Hood and chassis */}
-      <rect x="19" y="11" width="23" height="6" rx="1.5" fill={red} />
-      <rect x="4" y="14" width="40" height="9" rx="2" fill={red} />
-      <rect x="41.5" y="12" width="2" height="9" rx="0.5" fill={metal} />
-      {/* The banner's flat shading */}
-      <rect x="4" y="19" width="40" height="4" fill="black" fillOpacity="0.11" />
+      {/* Rounded at the back. The front is one flat face that leans forward about 7 degrees: it
+          runs from x 45.5 at the top of the hood (y 11) to x 44 at the bottom of the chassis (y 23). */}
+      <path d="M20.5 11H45.5L44.75 17H20.5A1.5 1.5 0 0 1 19 15.5V12.5A1.5 1.5 0 0 1 20.5 11Z" fill={red} />
+      <path d="M6 14H45.13L44 23H6A2 2 0 0 1 4 21V16A2 2 0 0 1 6 14Z" fill={red} />
+      {/* The guts: engine and transmission, drawn over the bottom of the red panels so the body
+          looks notched out, from just behind the front wheel back behind the rear wheel, its
+          bottom flush with the chassis's. Its front face slopes back, the bottom edge reaching
+          further forward than the top. */}
+      <path d="M12 16.5H30.5L32.5 23H12Z" fill={metal} />
+      {/* The banner's flat shading, its back corner rounded with the chassis's.
+          It falls across the guts too. */}
+      <path d="M4 19H44.5L44 23H6A2 2 0 0 1 4 21Z" fill="black" fillOpacity="0.11" />
+      {/* A silver band along the side, a third of the way down from the top of the hood, running
+          from a little in front of the rear tire to the sloped front face. */}
+      <path d="M21 14.4H45.08L44.93 15.6H21Z" fill={silver} />
+      {/* The grill, set into the front face, from the top of the hood to the bottom of the
+          chassis. Drawn after the shading so the shading doesn't fall across it. */}
+      <path d="M44 11H45.5L44 23H42.5Z" fill={grill} />
     </g>
     <Wheel className="rear" cx={13} cy={24} r={REAR_RADIUS} />
     <Wheel className="front" cx={38} cy={28.5} r={FRONT_RADIUS} />

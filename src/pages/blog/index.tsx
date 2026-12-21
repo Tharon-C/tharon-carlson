@@ -7,13 +7,13 @@ import Banner from '../../components/Banner'
 import ArticleCard from '../../components/ArticleCard'
 import styled from 'styled-components'
 import css from '@styled-system/css'
-import { gutter } from '../../theme'
+import { gutters } from '../../theme'
 
-// The articles, left-aligned in two columns (one on phones), spaced by the gutter.
+// The articles, left-aligned in two columns (one on phones), spaced by the wide gutter.
 const ArticleGrid = styled.div(css({
   display: 'grid',
   gridTemplateColumns: ['1fr', '1fr 1fr'],
-  gap: gutter,
+  gap: gutters.wide,
   alignItems: 'start',
 }))
 
@@ -40,7 +40,6 @@ export const query = graphql`
     ) {
       nodes {
         id
-        excerpt
         frontmatter {
           date(formatString: "MMMM D, YYYY")
           description

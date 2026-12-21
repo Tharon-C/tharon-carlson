@@ -58,9 +58,14 @@ export const space = [
   baseUnit * 32
 ]
 
-// The gutter: the space between columns and between the page's content and its edges.
-// 16px on phones (below 40em), 32px from tablets up.
-export const gutter = ['16px', '16px', '32px']
+// Gutters: the space between columns and between the page's content and its edges.
+// normal: the page's edges and most columns. 16px on phones (below 40em), 32px from tablets up.
+// wide: columns that need more air between them, like the article cards. 32px on phones, 64px
+// from tablets up.
+export const gutters = {
+  normal: ['16px', '16px', '32px'],
+  wide: ['32px', '32px', '64px'],
+}
 
 export const radii = [
   2,
@@ -179,7 +184,7 @@ export const breakPoints = {
 export const base = {
   baseUnit,
   space,
-  gutter,
+  gutters,
   colors,
   radii,
   strokeWidth,

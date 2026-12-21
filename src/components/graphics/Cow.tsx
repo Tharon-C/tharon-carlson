@@ -2,9 +2,9 @@ import React, { useRef } from 'react';
 import { useWander } from './wander';
 import type { TimelineMax } from './gsap';
 
-// A brown cow with black spots, grazing with its head down, starting out facing right. Now and
-// then, at random, it looks up for a couple of seconds, or lifts its head and ambles slowly on the
-// way it faces, then grazes again. It turns back only once it has walked past an end of its range,
+// A brown cow with black spots, standing with its head up, starting out facing right. Every few
+// seconds, at random, it puts its head down to graze for a second or two, and now and then it
+// ambles slowly on the way it faces. It turns back only once it has walked past an end of its range,
 // which should be off-screen.
 
 type Props = {
@@ -28,7 +28,7 @@ const JOINT = { x: 42, y: 46 }
 const GRAZE = { rotation: -50, back: 10, drop: 53 }
 
 // Seconds to lift or lower its head.
-const LIFT = .7
+const LIFT = 1.2
 
 const Leg = ({ x, fill }: { x: number, fill: string }) => (
   <>
@@ -71,20 +71,16 @@ const Cow = ({ className, range }: Props) => {
     step: 20,
     stepTime: .8,
     swing: 10,
-    // It starts with its head down in the grass.
+    // It stands with its head up; the head turns about the joint where it meets the neck.
     pose: tl => {
-      tl.set(head.current, { svgOrigin: `${JOINT.x} ${JOINT.y}`, rotation: GRAZE.rotation, x: GRAZE.back, y: GRAZE.drop })
-      .set(neck.current, { attr: { x2: JOINT.x + GRAZE.back, y2: JOINT.y + GRAZE.drop } })
+      tl.set(head.current, { svgOrigin: `${JOINT.x} ${JOINT.y}` })
     },
-    // It walks only with its head up.
-    beforeWalk: tl => moveHead(tl, false),
-    afterWalk: tl => moveHead(tl, true),
-    // Lifts its head, looks about for a couple of seconds, and puts it back down.
+    // Grazes: puts its head down in the grass for a second or two and lifts it again.
     idle: tl => {
-      moveHead(tl, false)
-      moveHead(tl, true, `+=${1.5 + Math.random() * 1.5}`)
+      moveHead(tl, true)
+      moveHead(tl, false, `+=${1 + Math.random() * 2.5}`)
     },
-    every: { idle: [12, 25], walk: [10, 20] },
+    every: { idle: [5, 10], walk: [10, 20] },
   })
 
   return (
