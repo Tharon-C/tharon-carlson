@@ -17,8 +17,9 @@ declare module "gsap" {
 
   export const Power0: { easeNone: unknown }
   export const CSSPlugin: unknown
+  export const AttrPlugin: unknown
 }
 
 declare module "gsap/all" {
-  export { TimelineMax, Power0, CSSPlugin } from "gsap"
+  export { TimelineMax, Power0, CSSPlugin, AttrPlugin } from "gsap"
 }

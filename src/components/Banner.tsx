@@ -8,6 +8,7 @@ import clouds from '../images/banner-clouds.svg'
 import styled, { css, keyframes } from 'styled-components'
 import Box from './Box'
 import Tractor, { TRACTOR_WIDTH } from './graphics/Tractor'
+import Cow from './graphics/Cow'
 
 // The home page's clouds, drifting right across the sky behind the logo, the links and the mountains.
 // The picture repeats every half of its width (800 of 1600), so sliding it along by one repeat loops
@@ -148,6 +149,42 @@ const DrivingTractor = ({ drive }: { drive: Drive }) => (
   </Track>
 )
 
+type Pasture = {
+  // Where it stands, as a share of the picture's width.
+  left: number
+  // The pasture's top edge, as a share of the picture's height.
+  horizon: number
+  // Its width, as a share of the picture's width, and the picture's width over its height.
+  width: number
+  aspect: number
+}
+// The drawing is 200 by 130. The horizon crosses it at 98, a little above its knees, so most
+// of it stands against the sky and mountains.
+const COW_HEIGHT = 130 / 200
+const COW_MIDDLE = 98 / 130
+// Where its hooves go, as a share of the picture's height, so the horizon crosses it at COW_MIDDLE.
+const ground = ({ horizon, width, aspect }: Pasture) => horizon + width * COW_HEIGHT * aspect * (1 - COW_MIDDLE)
+
+// A cow on the pasture, in front of the tractor's track.
+const CowOnPasture = styled(Cow)<{ $at: Pasture }>`
+  position: absolute;
+  left: ${({ $at }) => $at.left}%;
+  top: ${({ $at }) => ground($at)}%;
+  width: ${({ $at }) => $at.width}%;
+  transform: translateY(-100%);
+`
+// It may wander from just off the left edge to just off the right one. The drawing is 200 units
+// wide, and it is `width` per cent of the picture, so a per cent of the picture is 200 / width units.
+const COW_UNITS = 200
+const PastureCow = ({ at }: { at: Pasture }) => {
+  const perCent = COW_UNITS / at.width
+  const range: [number, number] = [-(at.left * perCent) - COW_UNITS - 20, (100 - at.left) * perCent + 20]
+  return <CowOnPasture $at={at} range={range} />
+}
+
+const desktopCow: Pasture = { left: 22, horizon: desktop.horizon, width: 3.5, aspect: 1317 / 209 }
+const mobileCow: Pasture = { left: 15, horizon: mobile.horizon, width: 7, aspect: 376 / 73 }
+
 // Between the small and medium breakpoints the nav links sit beside the small logo, so the
 // header is about 40px shorter; the extra height keeps the content clear of the hills.
 const Banner = () => (
@@ -157,10 +194,12 @@ const Banner = () => (
       <Landscape display={['none', 'none', 'block']}>
         <img src={banner} alt="" />
         <DrivingTractor drive={desktop} />
+        <PastureCow at={desktopCow} />
       </Landscape>
       <Landscape display={['block', 'block', 'none']}>
         <img src={mobileBanner} alt="" />
         <DrivingTractor drive={mobile} />
+        <PastureCow at={mobileCow} />
       </Landscape>
     </BannerWrapper>
   </Box>
