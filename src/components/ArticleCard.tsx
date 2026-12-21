@@ -4,7 +4,7 @@ import Button from './Button'
 import styled from 'styled-components'
 import { layout, space } from 'styled-system'
 import type { LayoutProps, SpaceProps } from 'styled-system'
-import { SectionTitle, MetaText, BodyText } from './Text'
+import { SectionTitle, PageSubtitle, MetaText, BodyText } from './Text'
 
 // One article in the Articles grid; the grid sets its width and the gutter around it.
 const Card = styled.div<LayoutProps & SpaceProps>`
@@ -16,6 +16,7 @@ export type ArticleCardPost = {
   excerpt?: string | null
   frontmatter?: {
     title?: string | null
+    description?: string | null
     date?: string | null
     slug?: string | null
   } | null
@@ -35,6 +36,11 @@ const ArticleCard = ({ post }: Props) => {
             {post.frontmatter?.title}
           </SectionTitle>
         </Link>
+        {post.frontmatter?.description && (
+          <PageSubtitle mb={2}>
+            {post.frontmatter.description}
+          </PageSubtitle>
+        )}
         <MetaText mb={3}>
           {post.frontmatter?.date}
         </MetaText>
