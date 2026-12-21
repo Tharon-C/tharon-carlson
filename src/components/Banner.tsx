@@ -32,9 +32,18 @@ const cloudLayer = (scale: number) => {
   `
 }
 
+// The sky has to end above the bottom edge of the ground in front of it, or it shows through
+// where that edge dips. The landscape's bottom is 6vw below 185px and the picture's height is a
+// share of the width, so a share of the width sets where the sky ends in it.
+// Desktop (from 52em, where the banners switch): the sky ends 62% down the picture, inside the green.
+// Mobile: the picture is 19.4vw tall; its ground's bottom edge rises to 65% of that between the
+// two slopes. 185px - 2.5vw ends the sky 56% down, just under the horizon at 48%.
 const Sky = styled.div`
   position: relative;
-  height: 185px;
+  height: calc(185px - 2.5vw);
+  @media (min-width: 52em) {
+    height: 185px;
+  }
   overflow: hidden;
   background-color: ${({ theme }) => theme.colors.sky.day};
   &::before {
@@ -59,10 +68,12 @@ const Sky = styled.div`
   }
 `
 
+// 185px tall whatever the sky's height, since the landscape is placed from its bottom.
 const BannerWrapper = styled.div`
  position: absolute;
  top: 0;
  width: 100%;
+ height: 185px;
  z-index: -1;
 `
 // The landscape picture, with room on top of it for the tractor. Overflow is hidden so the tractor
@@ -187,8 +198,11 @@ const mobileCow: Pasture = { left: 15, horizon: mobile.horizon, width: 7, aspect
 
 // Between the small and medium breakpoints the nav links sit beside the small logo, so the
 // header is about 40px shorter; the extra height keeps the content clear of the hills.
+// On desktop the landscape's bottom edge is 6vw below the sky's, so it comes down as the window
+// widens. From 1317px wide (where 6vw + 21px is 100px) the space grows with it, keeping the
+// content the same 23px clear of the ground however wide the window is.
 const Banner = () => (
-  <Box height={['100px', '150px', '100px']}>
+  <Box height={['100px', '150px', 'max(100px, calc(6vw + 21px))']}>
     <BannerWrapper>
       <Sky />
       <Landscape display={['none', 'none', 'block']}>
