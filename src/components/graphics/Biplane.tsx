@@ -46,8 +46,8 @@ const Plane = () => (
     <circle cx="16" cy="28.5" r="1.2" fill="#bdbdbd" />
     <path d="M57 16L59 19" stroke={dark} strokeWidth="1" />
     {/* Lower wing */}
-    <rect x="11" y="19" width="22" height="3" rx="1.5" fill={red} />
-    <rect x="11" y="20.5" width="22" height="1.5" fill="black" fillOpacity="0.11" />
+    <rect x="13" y="19" width="18" height="3" rx="1.5" fill={red} />
+    <rect x="13" y="20.5" width="18" height="1.5" fill="black" fillOpacity="0.11" />
     {/* Tail: the fin, and the tailplane */}
     <path d="M51 12L56 3H60.5L61 12Z" fill={red} />
     <rect x="50" y="13.5" width="13" height="2.5" rx="1.25" fill={red} />
@@ -62,22 +62,37 @@ const Plane = () => (
     <rect x="33.5" y="7.6" width="3" height="1.4" rx="0.7" fill="#bdbdbd" />
     <path d="M31 10L32.5 6.5H33.5L33 10Z" fill="#d7eef7" />
     {/* Struts */}
-    <path d="M15 7V19M28 7V19" stroke={dark} strokeWidth="0.9" />
+    <path d="M16 5V19M28 5V19" stroke={dark} strokeWidth="0.9" />
     {/* Upper wing */}
-    <rect x="9" y="4" width="25" height="3" rx="1.5" fill={red} />
-    <rect x="9" y="5.5" width="25" height="1.5" fill="black" fillOpacity="0.11" />
+    <rect x="11" y="2" width="21" height="3" rx="1.5" fill={red} />
+    <rect x="11" y="3.5" width="21" height="1.5" fill="black" fillOpacity="0.11" />
     {/* Propeller, spinning */}
     <Propeller x="3.5" y="5" width="2" height="20" rx="1" fill="#5a5a5a" />
     <circle cx="5" cy="15" r="1.5" fill="#bdbdbd" />
   </svg>
 )
 
-// The rope from the tail, pulled straight, to the banner.
-const Rope = () => (
-  <svg width={ROPE} height="12" viewBox={`0 0 ${ROPE} 12`} aria-hidden="true">
-    <path d={`M0 6H${ROPE}`} stroke="#6b4a2b" strokeWidth="0.8" />
-  </svg>
-)
+// The rope from the tail, pulled straight, splitting in two at the tail to the banner's top and
+// bottom corners. It's as tall as the banner, however tall that is, and drawn going left: going
+// right, it's flipped.
+const Rope = styled.svg.attrs({
+  viewBox: `0 0 ${ROPE} 100`,
+  preserveAspectRatio: 'none',
+  'aria-hidden': true,
+  children: <path d={`M0 50L${ROPE} 1M0 50L${ROPE} 99`} stroke="#6b4a2b" strokeWidth="0.8" vectorEffect="non-scaling-stroke" fill="none" />,
+})<{ $rightward: boolean }>`
+  position: absolute;
+  top: 0;
+  ${({ $rightward }) => $rightward ? 'right' : 'left'}: 0;
+  width: ${ROPE}px;
+  height: 100%;
+  transform: ${({ $rightward }) => $rightward ? 'scaleX(-1)' : 'none'};
+`
+// The banner, with room beside it for the rope, which is as tall as it is.
+const Towed = styled.div<{ $rightward: boolean }>`
+  position: relative;
+  padding-${({ $rightward }) => $rightward ? 'right' : 'left'}: ${ROPE}px;
+`
 
 // The banner, rippling in the slipstream.
 const ripple = keyframes`
@@ -182,8 +197,10 @@ const Biplane = ({ sky }: { sky: () => { top: number, bottom: number } }) => {
       >
         <Bobbing $rightward={rightward}>
           <Plane />
-          <Rope />
-          <Cloth $rightward={rightward}>{message}</Cloth>
+          <Towed $rightward={rightward}>
+            <Rope $rightward={rightward} />
+            <Cloth $rightward={rightward}>{message}</Cloth>
+          </Towed>
         </Bobbing>
       </Flying>
     </Sky>
