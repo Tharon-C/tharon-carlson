@@ -56,9 +56,13 @@ const SwayingTree = ({ tree, wind }: { tree: Tree, wind: Wind }) => {
   useEffect(() => {
     const bend = () => Math.max(0, mix(BEND[0], BEND[1], wind.speed) + random(-FLUTTER, FLUTTER))
     const now = bend()
+    // Each bends about a fixed point in the picture: the tree from the foot of its trunk, the
+    // leaves from their own foot. Given in the picture's units, not measured, since one of the
+    // two groves is always hidden, and a hidden tree measures as nothing.
+    const { leaves: l, trunk } = tree
     let tl = new TimelineMax()
-      .set(whole.current, { transformOrigin: '50% 100%', rotation: now })
-      .set(leaves.current, { transformOrigin: '50% 100%', rotation: now * WHIP })
+      .set(whole.current, { svgOrigin: `${trunk.x + 0.5} ${trunk.y + trunk.height}`, rotation: now })
+      .set(leaves.current, { svgOrigin: `${l.cx} ${l.cy + l.ry}`, rotation: now * WHIP })
     if (reducedMotion()) return
     const follow = () => {
       const time = between(ANSWER)
