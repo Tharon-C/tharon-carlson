@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { layout } from 'styled-system'
 import type { LayoutProps } from 'styled-system'
 import banner from '../images/banner.svg'
@@ -9,6 +9,12 @@ import styled, { css, keyframes } from 'styled-components'
 import Box from './Box'
 import Tractor, { TRACTOR_WIDTH } from './graphics/Tractor'
 import Cow from './graphics/Cow'
+import { useBalloons } from './graphics/Balloons'
+// The trees, on their own, so balloons can pass between them and the mountains, and so they can
+// bend in the same wind as the balloons.
+import BannerTrees, { desktopGrove, mobileGrove } from './graphics/BannerTrees'
+import { useWind } from './graphics/wind'
+import Biplane from './graphics/Biplane'
 
 // The home page's clouds, drifting right across the sky behind the logo, the links and the mountains.
 // The picture repeats every half of its width (800 of 1600), so sliding it along by one repeat loops
@@ -76,6 +82,13 @@ const BannerWrapper = styled.div`
  height: 185px;
  z-index: -1;
 `
+// The front of the banner, over the header: the balloons and the biplane, then the trees, the
+// tractor and the cow.
+// It lets clicks through to the logo and links underneath.
+const BannerFront = styled(BannerWrapper)`
+ z-index: 1;
+ pointer-events: none;
+`
 // The landscape picture, with room on top of it for the tractor. Overflow is hidden so the tractor
 // can drive in from off the left edge and out past the right one without a horizontal scrollbar.
 const Landscape = styled.div<LayoutProps>`
@@ -98,6 +111,9 @@ const move = (from: number, to: number) => keyframes`
 type Drive = {
   // Where the pasture's top edge is, as a share of the picture's height.
   horizon: number
+  // The right-hand mountain's peak, the tallest, as a share of the picture's height. No balloon
+  // flies with its top below it. On mobile that peak is just off the right edge.
+  peak: number
   // Where it parks when motion is reduced, as a share of the picture's width: just in front of the trees.
   parked: number
   // The tractor's width, as a share of the picture's width.
@@ -150,8 +166,8 @@ const PastureTractor = styled(Tractor)<{ $drive: Drive }>`
 // The trees and mountains on the right start at x 839 of 1317 on desktop and 282 of 376 on mobile.
 // Desktop drives about 12px a second on a 1317px screen; mobile goes a bigger share of its
 // narrower picture each second, so it doesn't crawl.
-const desktop: Drive = { horizon: 60.75, parked: 59, tractorWidth: 4.5, speed: 0.9 }
-const mobile: Drive = { horizon: 48.05, parked: 70, tractorWidth: 8, speed: 2 }
+const desktop: Drive = { horizon: 60.75, peak: 34.45, parked: 59, tractorWidth: 4.5, speed: 0.9 }
+const mobile: Drive = { horizon: 48.05, peak: 13.6, parked: 70, tractorWidth: 8, speed: 2 }
 
 const DrivingTractor = ({ drive }: { drive: Drive }) => (
   <Track $drive={drive}>
@@ -201,22 +217,53 @@ const mobileCow: Pasture = { left: 15, horizon: mobile.horizon, width: 7, aspect
 // On desktop the landscape's bottom edge is 6vw below the sky's, so it comes down as the window
 // widens. From 1317px wide (where 6vw + 21px is 100px) the space grows with it, keeping the
 // content the same 23px clear of the ground however wide the window is.
-const Banner = () => (
-  <Box height={['100px', '150px', 'max(100px, calc(6vw + 21px))']}>
-    <BannerWrapper>
-      <Sky />
-      <Landscape display={['none', 'none', 'block']}>
-        <img src={banner} alt="" />
-        <DrivingTractor drive={desktop} />
-        <PastureCow at={desktopCow} />
-      </Landscape>
-      <Landscape display={['block', 'block', 'none']}>
-        <img src={mobileBanner} alt="" />
-        <DrivingTractor drive={mobile} />
-        <PastureCow at={mobileCow} />
-      </Landscape>
-    </BannerWrapper>
-  </Box>
-)
+// Back to front: the sky and its clouds, the hills and mountains, then the header, then the
+// balloons, the trees, the tractor and the cow.
+const Banner = () => {
+  const wrapper = useRef<HTMLDivElement>(null)
+  // The sky, for the balloons: from the top of the banner down to the horizon of whichever
+  // landscape is showing, its right-hand mountain's peak, and where the name in the header starts. They fly in front of the
+  // logo and links.
+  const sky = () => {
+    const top = wrapper.current?.getBoundingClientRect().top ?? 0
+    const land = Array.from(wrapper.current?.querySelectorAll<HTMLImageElement>('img[data-horizon]') ?? [])
+      .find(img => img.offsetParent)
+    const box = land?.getBoundingClientRect()
+    const at = (share?: string) => box ? box.top + box.height * Number(share) / 100 : top + 185
+    const horizon = at(land?.dataset.horizon)
+    const peak = at(land?.dataset.peak)
+    const title = document.querySelector('nav h1')?.getBoundingClientRect().top ?? top
+    return { top: 0, bottom: horizon - top, peak: peak - top, title: title - top }
+  }
+  const wind = useWind()
+  const balloons = useBalloons(sky, wind)
+  return (
+    <Box height={['100px', '150px', 'max(100px, calc(6vw + 21px))']}>
+      <BannerWrapper ref={wrapper}>
+        <Sky />
+        <Landscape display={['none', 'none', 'block']}>
+          <img src={banner} alt="" data-horizon={desktop.horizon} data-peak={desktop.peak} />
+        </Landscape>
+        <Landscape display={['block', 'block', 'none']}>
+          <img src={mobileBanner} alt="" data-horizon={mobile.horizon} data-peak={mobile.peak} />
+        </Landscape>
+      </BannerWrapper>
+      <BannerFront>
+        {balloons}
+        <Biplane sky={sky} />
+        <Landscape display={['none', 'none', 'block']}>
+          <BannerTrees grove={desktopGrove} wind={wind} />
+          <DrivingTractor drive={desktop} />
+          <PastureCow at={desktopCow} />
+        </Landscape>
+        <Landscape display={['block', 'block', 'none']}>
+          <BannerTrees grove={mobileGrove} wind={wind} />
+          <DrivingTractor drive={mobile} />
+          <PastureCow at={mobileCow} />
+        </Landscape>
+      </BannerFront>
+    </Box>
+  )
+}
 
 export default Banner

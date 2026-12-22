@@ -1,6 +1,7 @@
 // gsap 2 ships no types. This covers only the parts the graphics use.
 declare module "gsap" {
-  type Target = Element | null | (Element | null)[]
+  // Elements, or any object with numbers to tween, such as an Animation's playbackRate.
+  type Target = Element | object | null | (Element | null)[]
   type Vars = Record<string, unknown>
   type Position = string | number
 
