@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 // Builds the blog's posts from the Obsidian vault.
 //
-// Reads every article in <vault>/raw/blogposts/articles whose `status` is `ready` or
+// Reads every article in the articles directory whose `status` is `ready` or
 // `published`, turns its Obsidian markdown into MDX the site can build, and writes it to
 // src/blog/<slug>.mdx. Images it embeds are copied to static/blog/<slug>/.
 //
 //   npm run sync-posts            sync once
 //   npm run sync-posts -- --watch sync, then again whenever an article or attachment changes
 //
-// The vault defaults to ~/vault; set VAULT to use another one.
+// An article is either a .md file directly in the articles directory, or a folder holding
+// a .md file with the folder's name (<dir>/<dir>.md) next to its images and social posts.
+//
+// The vault defaults to ~/vault; set VAULT to use another one. The articles directory
+// defaults to <vault>/raw/blogposts/articles; set BLOG_ARTICLES or pass --articles <dir>
+// (the flag wins) to read another one.
 
 import fs from 'node:fs'
 import os from 'node:os'
@@ -17,7 +22,14 @@ import { parse, stringify } from 'yaml'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const VAULT = path.resolve((process.env.VAULT ?? '~/vault').replace(/^~(?=$|\/)/, os.homedir()))
-const ARTICLES = path.join(VAULT, 'raw/blogposts/articles')
+const expandHome = (dir) => path.resolve(dir.replace(/^~(?=$|\/)/, os.homedir()))
+const articlesFlag = process.argv.indexOf('--articles')
+const ARTICLES =
+  articlesFlag !== -1 && process.argv[articlesFlag + 1]
+    ? expandHome(process.argv[articlesFlag + 1])
+    : process.env.BLOG_ARTICLES
+      ? expandHome(process.env.BLOG_ARTICLES)
+      : path.join(VAULT, 'raw/blogposts/articles')
 const BLOG = path.join(ROOT, 'src/blog')
 const STATIC = path.join(ROOT, 'static/blog')
 
@@ -78,15 +90,21 @@ const resolveFile = (target, articlePath) => {
   return matches.find((file) => file.startsWith(attachments + path.sep)) ?? matches[0]
 }
 
+// Article files: <dir>/*.md, plus <dir>/<folder>/<folder>.md for articles kept in a folder.
+const articleFiles = () =>
+  fs.readdirSync(ARTICLES, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.name.startsWith('.')) return []
+    if (entry.isFile()) return entry.name.endsWith('.md') ? [path.join(ARTICLES, entry.name)] : []
+    if (!entry.isDirectory()) return []
+    const file = path.join(ARTICLES, entry.name, `${entry.name}.md`)
+    return fs.existsSync(file) ? [file] : []
+  })
+
 const loadArticles = () =>
-  fs
-    .readdirSync(ARTICLES)
-    .filter((name) => name.endsWith('.md'))
-    .map((name) => {
-      const file = path.join(ARTICLES, name)
-      const { data, body } = readFrontmatter(fs.readFileSync(file, 'utf8'))
-      return { file, name: name.slice(0, -3), data, body }
-    })
+  articleFiles().map((file) => {
+    const { data, body } = readFrontmatter(fs.readFileSync(file, 'utf8'))
+    return { file, name: path.basename(file, '.md'), data, body }
+  })
 
 // ---------- Obsidian markdown to MDX ----------
 
@@ -338,7 +356,7 @@ if (process.argv.includes('--watch')) {
       }
     }, 300)
   }
-  fs.watch(ARTICLES, again)
+  fs.watch(ARTICLES, { recursive: true }, again)
   const attachments = attachmentFolder()
   if (attachments !== VAULT && fs.existsSync(attachments)) fs.watch(attachments, { recursive: true }, again)
   console.log('Watching the vault for changes.')

@@ -26,6 +26,20 @@ To build the site for production, run the following command:
 npm run build
 ```
 
+## Posts from the vault
+
+Blog posts are written in the Obsidian vault and built into `src/blog/<slug>.mdx`:
+
+```
+npm run sync-posts              # sync once
+npm run sync-posts -- --watch   # keep syncing while you write
+```
+
+An article is a `.md` file in the articles directory, or a folder holding `<folder>/<folder>.md` next to its images and social posts. Only articles with `status: ready` or `published` are synced.
+
+- `VAULT` sets the vault (default `~/vault`), used to resolve images and links.
+- `BLOG_ARTICLES` or `--articles <dir>` sets the articles directory (default `<vault>/raw/blogposts/articles`). The flag wins.
+
 ## Type checking
 
 ```
