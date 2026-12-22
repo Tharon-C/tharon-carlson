@@ -36,17 +36,19 @@ const Margin = styled.div`
   }
 `
 // Centered on a point in the full-size margin, then turned. Lying down the page, the pencil's
-// point is toward the bottom and the pen's toward the top.
-const at = (x: number, y: number, degrees: number) => `
+// point is toward the bottom and the pen's toward the top. The shadow turns with them.
+const at = (x: number, y: number, degrees: number, flip = '') => `
   left: ${scaled(x - LENGTH / 2)};
   top: ${scaled(y)};
-  transform: translateY(-50%) rotate(${degrees}deg);
+  transform: translateY(-50%) rotate(${degrees}deg) ${flip};
 `
 const LyingPencil = styled(Pencil)`
   ${at(110, 330, 97)}
 `
 const LyingPen = styled(Pen)`
-  ${at(230, 470, -95)}
+  /* Turned the other way from the pencil, so it's flipped over too: that puts its shaded side,
+     and its shadow, on the left like the pencil's. */
+  ${at(230, 470, -95, 'scaleY(-1)')}
 `
 
 const MarginSupplies = () => (
