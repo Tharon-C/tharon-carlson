@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Builds the blog's posts from the Obsidian vault.
 //
-// Reads every article in the articles directory whose `status` is `ready` or
-// `published`, turns its Obsidian markdown into MDX the site can build, and writes it to
+// Reads every article in the articles directory whose `status` is `ready`, `awaiting
+// approval`, `scheduled` or `published`, turns its Obsidian markdown into MDX the site can build, and writes it to
 // src/blog/<slug>.mdx. Images it embeds are copied to static/blog/<slug>/.
 //
 //   npm run sync-posts            sync once
@@ -34,7 +34,9 @@ const BLOG = path.join(ROOT, 'src/blog')
 const STATIC = path.join(ROOT, 'static/blog')
 
 const MARKER = 'Generated from the Obsidian vault by scripts/sync-vault.mjs.'
-const SYNCED = new Set(['ready', 'published'])
+// The publishing app (social-scheduler) keeps one status per piece: an article stays
+// `scheduled` while a cross-post (dev.to) is still to go out, and it's live on the site all along.
+const SYNCED = new Set(['ready', 'awaiting approval', 'scheduled', 'published'])
 const REQUIRED = ['title', 'slug', 'description', 'published']
 // Vault tags that describe the writing pipeline, not the post.
 const PIPELINE_TAGS = new Set(['blog', 'blog-ideas', 'blog-draft'])
