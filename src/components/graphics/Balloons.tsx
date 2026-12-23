@@ -154,6 +154,8 @@ type Flight = {
   crossing: number
   // The most the wind can lift it, in px.
   lift: number
+  // Its height in px.
+  size: number
 }
 
 
@@ -213,7 +215,7 @@ const SwayingBalloon = ({ flight, wind, onGone }: { flight: Flight, wind: Wind, 
     return () => { tl.kill() }
   }, [])
   const Drawing = BALLOONS[flight.balloon]
-  const size = mix(NEAR.size, FAR.size, flight.distance)
+  const { size } = flight
   return (
     <Flying
       ref={flying}
@@ -236,7 +238,9 @@ const SwayingBalloon = ({ flight, wind, onGone }: { flight: Flight, wind: Wind, 
 // trees.
 // `sky` gives, in px from the top of the banner when a balloon sets off, the top of the sky,
 // the horizon, the right-hand mountain's peak, and the top of the name in the header.
-type SkyBounds = { top: number, bottom: number, peak: number, title: number }
+// And `scale`, how big the landscape's cow and tractor are now against full size, which the
+// balloons shrink with.
+type SkyBounds = { top: number, bottom: number, peak: number, title: number, scale: number }
 export const useBalloons = (sky: () => SkyBounds, wind: Wind) => {
   const [flights, setFlights] = useState<Flight[]>([])
   useEffect(() => {
@@ -251,23 +255,27 @@ export const useBalloons = (sky: () => SkyBounds, wind: Wind) => {
       return others[Math.floor(Math.random() * others.length)]
     }
     const launch = () => {
-      const { top, bottom, peak, title } = sky()
+      const { top, bottom, peak, title, scale } = sky()
+      // Sizes and speeds at this scale: a smaller landscape has smaller balloons, slower in
+      // proportion, flying nearer the ground.
+      const near = { size: NEAR.size * scale, speed: NEAR.speed * scale }
+      const far = { size: FAR.size * scale, speed: FAR.speed * scale }
       const room = bottom - top - 2 * CLEAR
       const first = next === 0
       // Mostly far away: a random number raised to a power under 1 leans toward 1. If the sky
       // is ever too short for it, a balloon is moved further away until it fits. The first is
       // always far away, though not the furthest.
-      const fits = (room - NEAR.size) / (FAR.size - NEAR.size)
+      const fits = (room - near.size) / (far.size - near.size)
       const distance = first ? between(FIRST_DISTANCE) : Math.max(Math.random() ** FARNESS, fits)
-      const speed = mix(NEAR.speed, FAR.speed, distance)
-      const size = mix(NEAR.size, FAR.size, distance)
+      const speed = mix(near.speed, far.speed, distance)
+      const size = mix(near.size, far.size, distance)
       // The top of a balloon is never below the right-hand mountain's peak.
       const lowest = Math.min(bottom - CLEAR - size, peak)
       const highest = top + CLEAR
       const height = Math.max(highest, Math.min(peak, first
         ? random(title - size * FIRST_ABOVE, title)
         : distance < IN_FRONT
-        ? bottom - between(NEAR_LIFT) - size
+        ? bottom - between(NEAR_LIFT) * scale - size
         : lowest - random(0, Math.max(0, lowest - highest)) * distance))
       const flight: Flight = {
         id: next++,
@@ -281,6 +289,7 @@ export const useBalloons = (sky: () => SkyBounds, wind: Wind) => {
         crossing: (window.innerWidth + 2 * OFF) / speed,
         // The wind lifts it, but never out of the top of the sky.
         lift: Math.max(0, Math.min(LIFT * size / NEAR.size, height - top - CLEAR)),
+        size,
       }
       // If two are already up, or there's no room even for the smallest, this one doesn't go;
       // the next try comes round as usual.
