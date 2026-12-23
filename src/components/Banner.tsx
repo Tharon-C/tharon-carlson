@@ -211,6 +211,8 @@ const PastureCow = ({ at }: { at: Pasture }) => {
 
 const desktopCow: Pasture = { left: 22, horizon: desktop.horizon, width: 3.5, aspect: 1317 / 209 }
 const mobileCow: Pasture = { left: 15, horizon: mobile.horizon, width: 7, aspect: 376 / 73 }
+// The cow's width in px on a 1317px desktop window, the picture's own size.
+const FULL_COW = 1317 * desktopCow.width / 100
 
 // Between the small and medium breakpoints the nav links sit beside the small logo, so the
 // header is about 40px shorter; the extra height keeps the content clear of the hills.
@@ -233,7 +235,10 @@ const Banner = () => {
     const horizon = at(land?.dataset.horizon)
     const peak = at(land?.dataset.peak)
     const title = document.querySelector('nav h1')?.getBoundingClientRect().top ?? top
-    return { top: 0, bottom: horizon - top, peak: peak - top, title: title - top }
+    // The cow's width now, against its width on a 1317px desktop window, where the balloons are
+    // drawn full size. They shrink with the cow, but never grow past full size.
+    const cow = box ? box.width * Number(land?.dataset.cow) / 100 : FULL_COW
+    return { top: 0, bottom: horizon - top, peak: peak - top, title: title - top, scale: Math.min(1, cow / FULL_COW) }
   }
   const wind = useWind()
   const balloons = useBalloons(sky, wind)
@@ -242,10 +247,10 @@ const Banner = () => {
       <BannerWrapper ref={wrapper}>
         <Sky />
         <Landscape display={['none', 'none', 'block']}>
-          <img src={banner} alt="" data-horizon={desktop.horizon} data-peak={desktop.peak} />
+          <img src={banner} alt="" data-horizon={desktop.horizon} data-peak={desktop.peak} data-cow={desktopCow.width} />
         </Landscape>
         <Landscape display={['block', 'block', 'none']}>
-          <img src={mobileBanner} alt="" data-horizon={mobile.horizon} data-peak={mobile.peak} />
+          <img src={mobileBanner} alt="" data-horizon={mobile.horizon} data-peak={mobile.peak} data-cow={mobileCow.width} />
         </Landscape>
       </BannerWrapper>
       <BannerFront>
