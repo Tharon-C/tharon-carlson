@@ -15,8 +15,7 @@
     "clean": "gatsby clean",
     "typecheck": "tsc --noEmit",
     "sync-posts": "node scripts/sync-vault.mjs",
-    "sync-posts:watch": "node scripts/sync-vault.mjs --watch",
-    "social": "node scripts/social.mjs"
+    "sync-posts:watch": "node scripts/sync-vault.mjs --watch"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
